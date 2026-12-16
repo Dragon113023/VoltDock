@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAFBFD"/>
+      <stop offset="100%" stop-color="#EBF0F9"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C8F7E8"/>
+      <stop offset="100%" stop-color="#9DEED6"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE4DE"/>
+      <stop offset="100%" stop-color="#F7CFC6"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0B0F1A" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="58" fill="url(#bg)" filter="url(#shadow)"/>
+  <rect x="16" y="16" width="224" height="224" rx="58" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.9"/>
+  <!-- Left monolithic clock pill -->
+  <rect x="54" y="54" width="66" height="148" rx="22" fill="#121622"/>
+  <rect x="80" y="90" width="14" height="76" rx="7" fill="#FFFFFF"/>
+  <!-- Top right power block -->
+  <rect x="136" y="54" width="66" height="66" rx="22" fill="url(#mint)"/>
+  <path d="M173 72 L159 90 L169 90 L165 104 L180 86 L170 86 Z" fill="#121622"/>
+  <!-- Bottom right accent block -->
+  <rect x="136" y="136" width="66" height="66" rx="22" fill="url(#coral)"/>
+  <rect x="154" y="162" width="30" height="14" rx="7" fill="#EB5C44"/>
+</svg>
