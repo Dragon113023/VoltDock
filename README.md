@@ -50,8 +50,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dragon113023/VoltDock/raw/main/docs/media/voltdock-demo.mp4"><img src="docs/images/demo-thumb.webp" alt="VoltDock real-device demo video, 1:29 — click to watch" width="920"></a><br>
-  <sub>🎬 <b>Real-device walkthrough (1:29):</b> click the poster to watch or download <a href="docs/media/voltdock-demo.mp4"><code>voltdock-demo.mp4</code></a>.</sub>
+  <a href="https://github.com/Dragon113023/VoltDock/raw/main/docs/media/voltdock-demo.mp4"><img src="docs/images/demo-thumb.webp" alt="VoltDock real-device demo video, 1:02 — click to watch" width="920"></a><br>
+  <sub>🎬 <b>Real-device walkthrough (1:02):</b> click the poster to watch or download <a href="docs/media/voltdock-demo.mp4"><code>voltdock-demo.mp4</code></a>.</sub>
 </p>
 
 | 🚀 [Download](#download) | ⚡ [Why VoltDock](#why-voltdock) | 🖼️ [Screenshots](#screenshots) | ✨ [14 Clock Faces](#the-14-clock-faces) | 🛠️ [For Developers](#for-developers) |
@@ -117,11 +117,15 @@ VoltDock for iOS is a genuine **SwiftUI + Metal** app (iOS 17.0+, iPhone & iPad)
 
 ## Screenshots
 
-Captured directly from a real phone running VoltDock (see the full [1:29 demo video](docs/media/voltdock-demo.mp4)):
+Captured directly from a real phone running VoltDock (see the full [1:02 HD demo video](docs/media/voltdock-demo.mp4)):
 
 <table>
   <tr>
-    <td width="50%" align="center"><img src="docs/images/shot-meridian.webp" alt="Meridian sunlit optical water-caustics StandBy clock face with brightness slider"><br><sub><b>Meridian (StandBy):</b> live water-ripple chromatic refraction caustics &amp; swipe brightness HUD.</sub></td>
+    <td width="50%" align="center"><img src="docs/images/shot-solstice.webp" alt="Solstice optical crystal prism StandBy clock face"><br><sub><b>01 · Solstice (StandBy):</b> real-time faceted crystal prism with chromatic RGB refraction &amp; music controls.</sub></td>
+    <td width="50%" align="center"><img src="docs/images/shot-corona.webp" alt="Corona volumetric solar eclipse StandBy clock face"><br><sub><b>05 · Corona (StandBy):</b> volumetric solar eclipse with 24-hour atmospheric light &amp; diamond-ring flare.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/images/shot-meridian.webp" alt="Meridian sunlit optical water-caustics StandBy clock face with brightness slider"><br><sub><b>07 · Meridian (StandBy):</b> live water-ripple chromatic refraction caustics &amp; swipe brightness HUD.</sub></td>
     <td width="50%" align="center"><img src="docs/images/shot-orbital.webp" alt="Dala Orbital ARC mode StandBy clock face with 3D glowing pyramids"><br><sub><b>Dala Orbital (StandBy):</b> 60 tumbling 3D wireframe pyramids with live wattage &amp; battery temp.</sub></td>
   </tr>
   <tr>

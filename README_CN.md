@@ -50,8 +50,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dragon113023/VoltDock/raw/main/docs/media/voltdock-demo.mp4"><img src="docs/images/demo-thumb.webp" alt="VoltDock 真机演示视频，时长 1 分 29 秒，点击观看" width="920"></a><br>
-  <sub>🎬 <b>真机实录演示（1:29）：</b>点击封面观看或下载完整高清演示视频 <a href="docs/media/voltdock-demo.mp4"><code>voltdock-demo.mp4</code></a>。</sub>
+  <a href="https://github.com/Dragon113023/VoltDock/raw/main/docs/media/voltdock-demo.mp4"><img src="docs/images/demo-thumb.webp" alt="VoltDock 真机演示视频，时长 1 分 02 秒，点击观看" width="920"></a><br>
+  <sub>🎬 <b>真机实录演示（1:02）：</b>点击封面观看或下载完整高清演示视频 <a href="docs/media/voltdock-demo.mp4"><code>voltdock-demo.mp4</code></a>。</sub>
 </p>
 
 | 🚀 [下载安装](#下载安装) | ⚡ [为什么选择 VoltDock](#为什么选择-voltdock) | 🖼️ [实机截图](#实机截图) | ✨ [14 款表盘](#14-款精选表盘) | 🛠️ [开发者构建](#开发者构建) |
@@ -114,12 +114,16 @@ iOS 版为纯原生 **SwiftUI + Metal** 工程（支持 iOS 17.0+ iPhone & iPad�
 
 ## 实机截图
 
-以下画面全部截取自真机运行实录（点击查看完整 [1 分 29 秒高清演示视频](docs/media/voltdock-demo.mp4)）：
+以下画面全部截取自真机运行实录（点击查看完整 [1 分 02 秒高清演示视频](docs/media/voltdock-demo.mp4)）：
 
 <table>
   <tr>
-    <td width="50%" align="center"><img src="docs/images/shot-meridian.webp" alt="Meridian 水波色散副屏表盘实机画面"><br><sub><b>Meridian 横屏副屏：</b>实时水波折射色散焦散与副屏亮度手势调节。</sub></td>
-    <td width="50%" align="center"><img src="docs/images/shot-orbital.webp" alt="Dala Orbital 3D 线框棱锥轨道副屏表盘实机画面"><br><sub><b>Dala Orbital 横屏副屏：</b>60 枚旋转 3D 棱锥轨道与实时充电功率/电池温度遥测。</sub></td>
+    <td width="50%" align="center"><img src="docs/images/shot-solstice.webp" alt="Solstice 水晶棱镜色散副屏表盘实机画面"><br><sub><b>01 · Solstice 副屏：</b>实时切面水晶棱镜 RGB 色散折射与极简音乐控制。</sub></td>
+    <td width="50%" align="center"><img src="docs/images/shot-corona.webp" alt="Corona 体积日食副屏表盘实机画面"><br><sub><b>05 · Corona 副屏：</b>24 小时体积日冕大气光晕与钻石环耀斑。</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/images/shot-meridian.webp" alt="Meridian 水波色散副屏表盘实机画面"><br><sub><b>07 · Meridian 副屏：</b>实时水波折射色散焦散与副屏亮度手势调节。</sub></td>
+    <td width="50%" align="center"><img src="docs/images/shot-orbital.webp" alt="Dala Orbital 3D 线框棱锥轨道副屏表盘实机画面"><br><sub><b>Dala Orbital 副屏：</b>60 枚旋转 3D 棱锥轨道与实时充电功率/电池温度遥测。</sub></td>
   </tr>
   <tr>
     <td width="50%" align="center"><img src="docs/images/shot-home.webp" alt="VoltDock 纯晶液态玻璃主页与海浪电量卡" width="320"><br><sub><b>液态玻璃主页：</b>猎户座流光星云纯晶折射、重力海浪电量卡与滑动启动副屏。</sub></td>
