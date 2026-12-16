@@ -1,0 +1,178 @@
+name: Release VoltDock (Android APK + iOS IPA)
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-android-release:
+    name: Build Android Release APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Accept Android SDK licenses
+        run: |
+          if [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          fi
+
+      - name: Run unit tests & assemble Android Release APK
+        run: |
+          chmod +x gradlew
+          ./gradlew :core:sensor:testDebugUnitTest :app:assembleRelease --no-daemon
+
+      - name: Prepare Android Release APK artifact
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk dist/VoltDock-android.apk
+          ls -lh dist/VoltDock-android.apk
+
+      - name: Upload Android Release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoltDock-android-release
+          path: dist/VoltDock-android.apk
+          retention-days: 30
+
+  build-ios-release:
+    name: Build iOS Release IPA (Unsigned)
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode & SDK version
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Install XcodeGen
+        run: |
+          brew install xcodegen
+          xcodegen --version
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: |
+          xcodegen generate --spec project.yml
+
+      - name: Archive unsigned Release build (iphoneos)
+        working-directory: ios
+        run: |
+          set -o pipefail
+          mkdir -p build/DerivedData build/Archive
+          xcodebuild archive \
+            -project "VoltDock.xcodeproj" \
+            -scheme "VoltDock" \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/DerivedData \
+            -archivePath "build/Archive/VoltDock.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_ENTITLEMENTS=""
+
+      - name: Package unsigned .ipa
+        working-directory: ios
+        run: |
+          mkdir -p build/Payload
+          cp -R "build/Archive/VoltDock.xcarchive/Products/Applications/VoltDock.app" build/Payload/
+          cd build
+          zip -qry "VoltDock-iOS-unsigned.ipa" Payload
+          ls -lh "VoltDock-iOS-unsigned.ipa"
+
+      - name: Upload iOS Release IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoltDock-ios-release
+          path: ios/build/VoltDock-iOS-unsigned.ipa
+          retention-days: 30
+
+  publish-release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    needs: [build-android-release, build-ios-release]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download Android & iOS artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA-256 checksums
+        working-directory: release-assets
+        run: |
+          sha256sum VoltDock-android.apk VoltDock-iOS-unsigned.ipa > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}"
+          cat << 'EOF' > release-notes.md
+          ## ⚡ VoltDock Release — Android & iOS
+
+          First public dual-platform release of **VoltDock**: pure, ad-free, open-source liquid-glass charging StandBy & desk horology.
+
+          ### 📦 Downloads
+          - **Android (`VoltDock-android.apk`)**: Signed Release APK (R8 optimized) for Android 8.0–16 (full AGSL crystal refraction & optical clock shaders on Android 13+). Download and install directly.
+          - **iOS (`VoltDock-iOS-unsigned.ipa`)**: Native SwiftUI + Metal Release IPA for iOS 17.0+ (iPhone & iPad). Install on Windows with [Sideloadly](https://sideloadly.io/) or directly on iPhone with [SideStore](https://sidestore.io/) using a free Apple ID (no Mac required). See [`ios/README.md`](ios/README.md) for setup and Shortcuts charger auto-launch.
+
+          ### ✨ Highlights
+          - **14 curated GPU clock faces** synchronized across Android & iOS (8 Atelier optical faces: Solstice, Corona, Obelisk, Meridian, Chroma, Pendulum, Solari, Silk + 3 Dala 3D pyramid faces + Neon Pop, Retro Flip, Nothing Matrix).
+          - **Phase-locked Flowing Orion Nebula & Pure Crystal Liquid Glass UI** (Android AGSL / iOS Metal).
+          - **Gravity-driven Ocean-Wave Battery Card** with real-time 2D tilt physics, slosh waves, and rising bubbles.
+          - **OLED Burn-In Protection** (minute-by-minute pixel shift), **GPU Night Red Eye-Care**, and **Proximity Blackout**.
+
+          ---
+
+          ### 🇨🇳 下载说明
+          - **安卓用户**：直接下载 `VoltDock-android.apk` 安装即可（Android 8.0+，Android 13+ 享完整 AGSL 液态玻璃折射效果）。
+          - **iOS 用户（无需 Mac）**：下载 `VoltDock-iOS-unsigned.ipa`，在 Windows 使用 **Sideloadly** 或手机端 **SideStore** 免费 Apple ID 装入 iPhone（iOS 17.0+）；在系统「快捷指令 → 自动化 → 充电器已连接」绑定 **Launch VoltDock StandBy** 即可插电自启。
+          EOF
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "VoltDock $TAG" --notes-file release-notes.md
+            gh release upload "$TAG" \
+              release-assets/VoltDock-android.apk \
+              release-assets/VoltDock-iOS-unsigned.ipa \
+              release-assets/SHA256SUMS.txt \
+              --clobber
+          else
+            gh release create "$TAG" \
+              release-assets/VoltDock-android.apk \
+              release-assets/VoltDock-iOS-unsigned.ipa \
+              release-assets/SHA256SUMS.txt \
+              --title "VoltDock $TAG" \
+              --notes-file release-notes.md \
+              --latest
+          fi

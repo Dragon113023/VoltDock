@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/Dragon113023/VoltDock/releases/latest"><img src="https://img.shields.io/badge/Download%20for-Android-2a78d6?style=flat-square&logo=android&logoColor=white" alt="Download for Android" height="34"></a>
-  <a href="https://github.com/Dragon113023/VoltDock/actions/workflows/ios-build.yml"><img src="https://img.shields.io/badge/Download%20for-iOS%20(.ipa)-2a78d6?style=flat-square&logo=apple&logoColor=white" alt="Download for iOS" height="34"></a>
+  <a href="https://github.com/Dragon113023/VoltDock/releases/latest"><img src="https://img.shields.io/badge/Download%20for-iOS%20(.ipa)-2a78d6?style=flat-square&logo=apple&logoColor=white" alt="Download for iOS" height="34"></a>
   <a href="ios/README.md"><img src="https://img.shields.io/badge/Zero--Mac-iOS%20Guide-8052ff?style=flat-square&logo=githubactions&logoColor=white" alt="Zero-Mac iOS Guide" height="34"></a>
 </p>
 
@@ -78,7 +78,7 @@ Most charging-clock apps are either trapped inside one operating system, locked 
 
 <p align="center">
   <a href="https://github.com/Dragon113023/VoltDock/releases/latest"><img src="https://img.shields.io/badge/Download%20for-Android-2a78d6?style=flat-square&logo=android&logoColor=white" alt="Download for Android" height="34"></a>
-  <a href="https://github.com/Dragon113023/VoltDock/actions/workflows/ios-build.yml"><img src="https://img.shields.io/badge/Download%20for-iOS%20(.ipa)-2a78d6?style=flat-square&logo=apple&logoColor=white" alt="Download for iOS" height="34"></a>
+  <a href="https://github.com/Dragon113023/VoltDock/releases/latest"><img src="https://img.shields.io/badge/Download%20for-iOS%20(.ipa)-2a78d6?style=flat-square&logo=apple&logoColor=white" alt="Download for iOS" height="34"></a>
 </p>
 
 ### On Android

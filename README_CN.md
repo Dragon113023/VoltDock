@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/Dragon113023/VoltDock/releases/latest"><img src="https://img.shields.io/badge/下载-Android%20APK-2a78d6?style=flat-square&logo=android&logoColor=white" alt="下载 Android 版" height="34"></a>
-  <a href="https://github.com/Dragon113023/VoltDock/actions/workflows/ios-build.yml"><img src="https://img.shields.io/badge/下载-iOS%20(.ipa)-2a78d6?style=flat-square&logo=apple&logoColor=white" alt="下载 iOS 版" height="34"></a>
+  <a href="https://github.com/Dragon113023/VoltDock/releases/latest"><img src="https://img.shields.io/badge/下载-iOS%20(.ipa)-2a78d6?style=flat-square&logo=apple&logoColor=white" alt="下载 iOS 版" height="34"></a>
   <a href="ios/README.md"><img src="https://img.shields.io/badge/免%20Mac-iOS%20安装指南-8052ff?style=flat-square&logo=githubactions&logoColor=white" alt="免 Mac iOS 安装指南" height="34"></a>
 </p>
 
@@ -78,7 +78,7 @@
 
 <p align="center">
   <a href="https://github.com/Dragon113023/VoltDock/releases/latest"><img src="https://img.shields.io/badge/下载-Android%20APK-2a78d6?style=flat-square&logo=android&logoColor=white" alt="下载 Android 版" height="34"></a>
-  <a href="https://github.com/Dragon113023/VoltDock/actions/workflows/ios-build.yml"><img src="https://img.shields.io/badge/下载-iOS%20(.ipa)-2a78d6?style=flat-square&logo=apple&logoColor=white" alt="下载 iOS 版" height="34"></a>
+  <a href="https://github.com/Dragon113023/VoltDock/releases/latest"><img src="https://img.shields.io/badge/下载-iOS%20(.ipa)-2a78d6?style=flat-square&logo=apple&logoColor=white" alt="下载 iOS 版" height="34"></a>
 </p>
 
 ### Android 版
