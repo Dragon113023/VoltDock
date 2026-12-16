@@ -1,0 +1,10 @@
+<resources>
+    <string name="standby_cd_charging">充电中</string>
+    <string name="standby_cd_night_red">切换夜间红光</string>
+    <string name="standby_cd_settings">打开设置</string>
+    <string name="standby_cd_exit">退出副屏</string>
+    <string name="standby_cd_next_alarm">下一次闹钟</string>
+    <string name="standby_brightness_label">副屏亮度 %1$d%%</string>
+    <string name="standby_night_brightness_label">夜间亮度 %1$d%%</string>
+    <string name="standby_gesture_hint">上下滑动调节亮度 · 双击屏幕退出</string>
+</resources>

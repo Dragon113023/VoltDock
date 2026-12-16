@@ -1,0 +1,130 @@
+<resources>
+    <string name="hero_subtitle">Open-Source Smart Charging StandBy</string>
+    <string name="hero_launch_button">Launch StandBy Now</string>
+    <string name="hero_slide_hint">Slide right · Launch StandBy Now</string>
+    <string name="hero_slide_short_hint">Slide to launch</string>
+    <string name="hero_slide_confirmed">Launching</string>
+    <string name="hero_slide_release">Slide to end to launch StandBy</string>
+    <string name="hero_slide_launching">Launching StandBy…</string>
+
+    <string name="tab_home">Home</string>
+    <string name="tab_themes">Themes</string>
+    <string name="tab_settings">Settings</string>
+
+    <string name="home_greeting_charging">Charging &amp; Ready</string>
+    <string name="home_greeting_ready">Ready to Dock</string>
+    <string name="home_metric_power">Battery &amp; Power</string>
+    <string name="home_metric_alarm">Next Alarm</string>
+    <string name="home_status_charging">Charging now</string>
+    <string name="home_status_unplugged">On battery</string>
+    <string name="home_wake_ready_short">Auto-wake ready</string>
+    <string name="home_wake_setup_short">Setup %1$d/%2$d</string>
+    <string name="home_active_theme_label">ACTIVE CLOCK THEME</string>
+    <string name="home_switch_theme_link">All Themes</string>
+    <string name="home_live_badge">Live</string>
+
+    <string name="themes_page_title">Clock Themes</string>
+    <string name="themes_page_subtitle">Swipe to preview %1$d live animated faces in real time</string>
+    <string name="themes_vertical_subtitle">Swipe up or down · %1$d live animated faces</string>
+    <string name="themes_display_options_cd">Clock Display Preferences</string>
+    <string name="themes_preview_fullscreen">Preview fullscreen</string>
+    <string name="themes_state_active">Active Theme</string>
+    <string name="themes_action_apply">Apply This Theme</string>
+    <string name="themes_active_short">Active</string>
+    <string name="themes_apply_short">Apply</string>
+
+    <string name="settings_page_title">Preferences</string>
+    <string name="settings_page_subtitle">Triggers, OLED protection, and system permissions</string>
+    <string name="test_wake_countdown_short">Lock now · %1$ds</string>
+
+    <string name="onboarding_title_incomplete">Quick Setup for Auto-Wake (%1$d/%2$d)</string>
+    <string name="onboarding_title_ready">Auto-Wake Ready (%1$d/%2$d)</string>
+    <string name="onboarding_subtitle_incomplete">Grant permissions below so VoltDock can wake reliably over the lock screen when charging.</string>
+    <string name="onboarding_subtitle_ready">All core permissions are granted. Use the 3-second test below to verify lock-screen launch.</string>
+    <string name="rom_tip_label">Detected %1$s</string>
+    <string name="rom_tip_vivo">OriginOS tip: Open App Info → Permissions and allow "Display over other apps", "Show on Lock screen", and "Background pop-ups"; set Battery to High Background Power.</string>
+    <string name="rom_tip_xiaomi">HyperOS / MIUI tip: Open App Info → Other permissions and enable "Display pop-up windows while running in the background" &amp; "Show on Lock screen", plus Autostart.</string>
+    <string name="rom_tip_oppo">ColorOS tip: Open App Info → Battery usage → Allow background activity &amp; Allow auto-launch, and enable Display over other apps.</string>
+    <string name="rom_tip_huawei">HarmonyOS / MagicOS tip: Open App Launch in Battery settings, switch to Manage Manually, and enable Auto-launch + Run in background.</string>
+    <string name="rom_tip_samsung">One UI tip: Set Battery to Unrestricted and optionally choose VoltDock in Display → Screen saver for native docking.</string>
+    <string name="rom_tip_stock">Android tip: You can also enable VoltDock natively in Settings → Display → Screen saver (While charging).</string>
+    <string name="rom_open_app_info">Open App Info</string>
+    <string name="test_wake_button">3s Lock-Screen Wake Test</string>
+    <string name="test_wake_countdown">Lock your phone now… launching in %1$ds</string>
+
+    <string name="section_clock_faces">Clock Faces (%1$d)</string>
+    <string name="clock_desc_neon">Vibrant dual-tone numerals</string>
+    <string name="clock_desc_flip">3D mechanical split-flap</string>
+    <string name="clock_desc_analog">Canvas dial &amp; battery arc</string>
+    <string name="clock_desc_nixie">Nixie tubes · gentle glow</string>
+    <string name="clock_desc_pixel">Pixel cat · tap &amp; unplug</string>
+    <string name="clock_desc_nothing">Dot-matrix · charge wave</string>
+    <string name="clock_desc_dala_constellation">3D pyramid nebula · tap pulse</string>
+    <string name="clock_desc_dala_orbital">Orbital pyramids · Orbit / Vortex / Arc</string>
+    <string name="clock_desc_dala_monolith">Sculptural void · energy river</string>
+    <string name="clock_desc_solstice">Optical crystal prism · refraction</string>
+    <string name="clock_desc_corona">Volumetric eclipse · 24h corona</string>
+    <string name="clock_desc_obelisk">Architectural shadows · light-slit</string>
+    <string name="clock_desc_meridian">Pool caustics · tap water ripples</string>
+    <string name="clock_desc_chroma">Dichroic glass · thin-film spectrum</string>
+    <string name="clock_desc_pendulum">Kinetic pendulum · optical inversion</string>
+    <string name="clock_desc_solari">3D mechanical drums · rolling seconds</string>
+    <string name="clock_desc_silk">3D acoustic silk · velvet sheen</string>
+
+    <string name="section_auto_trigger">Auto-Launch &amp; Trigger</string>
+    <string name="setting_auto_launch_title">Auto-launch while charging</string>
+    <string name="setting_auto_launch_desc">Monitor posture when plugged in and open VoltDock automatically</string>
+    <string name="setting_landscape_only_title">Stable landscape only (anti-misfire)</string>
+    <string name="setting_landscape_only_desc">Requires 1.5s steady sideways hold while locked so games or videos are never interrupted</string>
+    <string name="setting_auto_exit_title">Exit automatically on unplug</string>
+    <string name="setting_auto_exit_desc">Close StandBy automatically when the charger is disconnected</string>
+
+    <string name="section_display_care">OLED Care &amp; Brightness</string>
+    <string name="setting_burn_in_title">OLED pixel-shift protection</string>
+    <string name="setting_burn_in_desc">Zero-recomposition render-layer micro-shift every minute to prevent burn-in</string>
+    <string name="setting_auto_night_title">Auto Night Red eye-care mode</string>
+    <string name="setting_auto_night_desc">Hysteresis light filter switches smoothly to deep red in dark rooms without flickering</string>
+    <string name="setting_night_lux_label">Dark trigger: %1$d lux (exit at %2$d lux)</string>
+    <string name="setting_night_brightness_label">Bedside / Night Red brightness: %1$d%%</string>
+    <string name="setting_standby_brightness_label">Custom StandBy brightness: %1$d%% (swipe vertically in StandBy to adjust)</string>
+    <string name="setting_standby_brightness_auto">StandBy brightness: Follow system (swipe vertically in StandBy to adjust)</string>
+    <string name="setting_brightness_reset">Reset to Auto</string>
+    <string name="setting_force_night_title">Force Night Red now (preview)</string>
+    <string name="setting_force_night_desc">Always render deep-red night filter regardless of ambient light</string>
+    <string name="setting_proximity_title">Proximity cover blackout</string>
+    <string name="setting_proximity_desc">Black out the screen automatically when covered or placed face-down</string>
+
+    <string name="section_clock_prefs">Clock Preferences</string>
+    <string name="setting_24h_title">24-hour clock</string>
+    <string name="setting_24h_desc">Disable for 12-hour format with AM/PM</string>
+    <string name="setting_seconds_title">Show seconds / second hand</string>
+    <string name="setting_seconds_desc">Turn off to tick once per minute for minimal overnight power draw</string>
+    <string name="setting_date_title">Show date &amp; weekday</string>
+    <string name="setting_date_desc">Display current day and date alongside the clock face</string>
+    <string name="setting_battery_pill_title">Show charging telemetry pill</string>
+    <string name="setting_battery_pill_desc">Display battery %, estimated watts (W), and temperature (°C)</string>
+    <string name="setting_next_alarm_title">Show next system alarm</string>
+    <string name="setting_next_alarm_active">Detected next alarm: %1$s (zero extra permissions required)</string>
+    <string name="setting_next_alarm_none">No upcoming system alarm set right now</string>
+
+    <string name="section_permissions">Permissions &amp; Native Screen Saver</string>
+    <string name="perm_overlay_title">Display over other apps</string>
+    <string name="perm_overlay_granted">Granted — can launch over lock screen reliably</string>
+    <string name="perm_overlay_missing">Tap to grant overlay permission for auto-launch</string>
+    <string name="perm_battery_title">Ignore battery optimizations</string>
+    <string name="perm_battery_granted">Exempted — prevents OEM background killing</string>
+    <string name="perm_battery_missing">Tap to exempt VoltDock from aggressive background restrictions</string>
+    <string name="perm_notif_title">Notification permission</string>
+    <string name="perm_notif_granted">Granted — keeps charging listener active</string>
+    <string name="perm_notif_missing">Tap to allow the silent charging-ready notification</string>
+    <string name="perm_fsi_title">Full-screen lock-screen wake</string>
+    <string name="perm_fsi_granted">Granted — can wake full-screen over lock screen on Android 14+</string>
+    <string name="perm_fsi_missing">Tap to allow full-screen StandBy launch over the lock screen</string>
+    <string name="perm_oem_lock_title">Lock-screen display &amp; background pop-up</string>
+    <string name="perm_oem_lock_granted">Granted — ROM allows clock face directly above lock screen</string>
+    <string name="perm_oem_lock_missing">Required on this ROM: tap to enable "Show on lock screen" &amp; "Background pop-ups"</string>
+    <string name="perm_dream_title">System Screen Saver (DreamService)</string>
+    <string name="perm_dream_desc">On Pixel / Samsung / AOSP devices, select VoltDock natively under Display → Screen saver</string>
+
+    <string name="footer_version">VoltDock v0.2.0 · Open-Source Android StandBy by Broccoli (Dragon113023)</string>
+</resources>

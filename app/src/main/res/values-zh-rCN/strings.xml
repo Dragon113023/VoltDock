@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">VoltDock</string>
+    <string name="tile_label">VoltDock 副屏</string>
+    <string name="monitor_channel_name">充电副屏常驻监听</string>
+    <string name="monitor_channel_desc">在设备充电时轻量监听横屏姿态，自动切换至 VoltDock 桌面时钟</string>
+    <string name="monitor_notif_title">VoltDock 充电监听已就绪</string>
+    <string name="monitor_notif_text">充电时横置手机即自动切入副屏时钟 · 点此立即启动</string>
+    <string name="monitor_notif_action_settings">设置</string>
+    <string name="wake_channel_name">锁屏表盘自动唤醒</string>
+    <string name="wake_channel_desc">充电锁屏状态下用于自动弹出 VoltDock 桌面表盘的静音高优先级通道</string>
+    <string name="wake_notif_title">VoltDock 桌面时钟</string>
+    <string name="wake_notif_text">已检测到充电横置状态 · 点此进入副屏表盘</string>
+</resources>

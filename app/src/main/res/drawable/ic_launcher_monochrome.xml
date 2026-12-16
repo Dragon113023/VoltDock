@@ -1,0 +1,47 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="480"
+    android:viewportHeight="480">
+    <!-- Android 13+ Monochrome themed launcher silhouette matching 08 · 活力拼屏 -->
+    <group
+        android:translateX="80"
+        android:translateY="80">
+        <!-- clock-module outline + hands -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M128,81H82C73.163,81 66,88.163 66,97V223C66,231.837 73.163,239 82,239H128C136.837,239 144,231.837 144,223V97C144,88.163 136.837,81 128,81Z"
+            android:strokeWidth="12"
+            android:strokeColor="#FFFFFF" />
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M105,108V150H127"
+            android:strokeWidth="13"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+
+        <!-- charging-module outline + bolt -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M238,81H184C175.163,81 168,88.163 168,97V151C168,159.837 175.163,167 184,167H238C246.837,167 254,159.837 254,151V97C254,88.163 246.837,81 238,81Z"
+            android:strokeWidth="12"
+            android:strokeColor="#FFFFFF" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M214,97H230L216,117H230L204,151H191L204,128H191L214,97Z" />
+
+        <!-- equalizer-module outline + bars -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M242,191H180C173.373,191 168,196.373 168,203V227C168,233.627 173.373,239 180,239H242C248.627,239 254,233.627 254,227V203C254,196.373 248.627,191 242,191Z"
+            android:strokeWidth="12"
+            android:strokeColor="#FFFFFF" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M235,204H187C184.791,204 183,205.791 183,208C183,210.209 184.791,212 187,212H235C237.209,212 239,210.209 239,208C239,205.791 237.209,204 235,204Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M235,219H187C184.791,219 183,220.791 183,223C183,225.209 184.791,227 187,227H235C237.209,227 239,225.209 239,223C239,220.791 237.209,219 235,219Z" />
+    </group>
+</vector>

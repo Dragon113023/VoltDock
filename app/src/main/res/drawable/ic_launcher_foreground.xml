@@ -1,0 +1,65 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="480"
+    android:viewportHeight="480">
+    <!-- Soft Bento (Minimal-Light-Rounded) exact 320x320 mapped into 72dp safe zone -->
+    <group
+        android:translateX="80"
+        android:translateY="80">
+        <!-- Left tall ink-black clock block (x=62, y=72, w=90, h=176, r=26) -->
+        <path
+            android:fillColor="#090909"
+            android:pathData="M126,72H88C73.641,72 62,83.641 62,98V222C62,236.359 73.641,248 88,248H126C140.359,248 152,236.359 152,222V98C152,83.641 140.359,72 126,72Z" />
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M107,108V152H130"
+            android:strokeWidth="13"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:fillColor="#FF4D4F"
+            android:pathData="M107,146A6,6 0,1 1,106.99 146Z" />
+
+        <!-- Top-right soft mint-sky charging block (x=164, y=72, w=94, h=100, r=26) -->
+        <path android:pathData="M232,72H190C175.641,72 164,83.641 164,98V146C164,160.359 175.641,172 190,172H232C246.359,172 258,160.359 258,146V98C258,83.641 246.359,72 232,72Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:startX="164"
+                    android:startY="72"
+                    android:endX="258"
+                    android:endY="172"
+                    android:type="linear">
+                    <item android:offset="0.0" android:color="#FFDCF6EE" />
+                    <item android:offset="1.0" android:color="#FFCBEFFC" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:fillColor="#090909"
+            android:pathData="M214,96H229L216,116H229L204,148H192L204,126H192L214,96Z" />
+
+        <!-- Bottom-right soft rose-apricot equalizer block (x=164, y=184, w=94, h=64, r=22) -->
+        <path android:pathData="M236,184H186C173.85,184 164,193.85 164,206V226C164,238.15 173.85,248 186,248H236C248.15,248 258,238.15 258,226V206C258,193.85 248.15,184 236,184Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:startX="164"
+                    android:startY="184"
+                    android:endX="258"
+                    android:endY="248"
+                    android:type="linear">
+                    <item android:offset="0.0" android:color="#FFF8E2F2" />
+                    <item android:offset="1.0" android:color="#FFFFE6D8" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:fillColor="#1C1C1E"
+            android:pathData="M232.5,201H189.5C186.462,201 184,203.462 184,206.5C184,209.538 186.462,212 189.5,212H232.5C235.538,212 238,209.538 238,206.5C238,203.462 235.538,201 232.5,201Z" />
+        <path
+            android:fillColor="#77777A"
+            android:pathData="M216.5,220H189.5C186.462,220 184,222.462 184,225.5C184,228.538 186.462,231 189.5,231H216.5C219.538,231 222,228.538 222,225.5C222,222.462 219.538,220 216.5,220Z" />
+    </group>
+</vector>

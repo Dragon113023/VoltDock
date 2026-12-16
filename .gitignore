@@ -1,0 +1,39 @@
+# Gradle & Android Build outputs
+.gradle/
+.kotlin/
+build/
+**/build/
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# iOS / Xcode generated files
+ios/*.xcodeproj/
+ios/*.xcworkspace/
+ios/DerivedData/
+ios/build/
+*.ipa
+*.xcarchive
+
+# Signing & Secrets
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+
+# Local design references & agent workspace files
+*.mp4
+琉璃流体-气泡重力/
+简约-浅色-大圆角/
+.agents/
+skills-lock.json
+
+# OS junk
+.DS_Store
+Thumbs.db

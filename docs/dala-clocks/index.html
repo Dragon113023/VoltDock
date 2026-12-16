@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VoltDock × Dala — 3 Clock Faces</title>
+<style>
+:root{
+  --color-void:#000000;
+  --color-bone-white:#ffffff;
+  --color-ash-gray:#9a9a9a;
+  --color-silver-mist:#bdbdbd;
+  --color-electric-iris:#8052ff;
+  --color-saffron-spark:#ffb829;
+  --color-deep-verdant:#15846e;
+  --font-ppneuemontreal:'PPNeueMontreal','Inter',ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --spacing-6:6px;--spacing-12:12px;--spacing-18:18px;--spacing-24:24px;--spacing-30:30px;--spacing-36:36px;--spacing-60:60px;--spacing-96:96px;
+  --radius-3xl:24px;--radius-full:9999px;
+}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--color-void);color:var(--color-bone-white);font-family:var(--font-ppneuemontreal);font-feature-settings:"ss01" on;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--spacing-36)}
+/* Navigation bar — transparent on black, no border, no blur */
+nav.top{display:flex;align-items:center;justify-content:space-between;padding:var(--spacing-30) 0}
+.brand{display:inline-flex;align-items:center;gap:var(--spacing-12);font-size:14px;font-weight:600;letter-spacing:.04em;color:#fff;text-decoration:none}
+.brand svg{width:22px;height:22px;display:block}
+.nav-links{display:flex;align-items:center;gap:var(--spacing-30)}
+.nav-btn{background:none;border:none;padding:0;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:.025em;text-transform:uppercase;color:var(--color-ash-gray);transition:color .2s}
+.nav-btn.on,.nav-btn:hover{color:var(--color-bone-white)}
+.cta{background:var(--color-electric-iris);color:#fff;border:none;border-radius:var(--radius-3xl);padding:14.4px 18px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:.025em;text-transform:uppercase;line-height:1;transition:transform .2s,opacity .2s}
+.cta:active{transform:scale(.96)}
+
+/* Editorial Header */
+.intro{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--spacing-60);padding:var(--spacing-36) 0 var(--spacing-60);align-items:end}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.025em;text-transform:uppercase;color:var(--color-saffron-spark);margin-bottom:var(--spacing-18)}
+h1{font-size:clamp(48px,6.4vw,92px);font-weight:400;line-height:1.02;letter-spacing:-.04em;color:#fff}
+.intro-body{font-size:18px;font-weight:200;line-height:1.5;color:var(--color-silver-mist);max-width:480px}
+.intro-body strong{font-weight:200;color:#fff}
+
+/* Stage (20:9 Android landscape phone silhouette) */
+.stage-shell{margin-bottom:var(--spacing-36)}
+.stage{position:relative;width:100%;aspect-ratio:20/9;container-type:size;overflow:hidden;background:#000;border-radius:var(--radius-3xl);outline:1px solid rgba(255,255,255,.11)}
+.face-root{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.dots-row{display:flex;justify-content:center;gap:12px;margin-top:var(--spacing-30)}
+.c-dot{width:8px;height:8px;border-radius:var(--radius-full);background:#333;border:none;padding:0;cursor:pointer;transition:background .2s,transform .2s}
+.c-dot.on{background:var(--color-electric-iris);transform:scale(1.25)}
+
+/* Two-column detail + telemetry simulator (zero boxes/cards/borders) */
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:var(--spacing-60);padding:var(--spacing-36) 0 var(--spacing-96);align-items:start}
+.face-h{font-size:42px;font-weight:400;line-height:1.15;letter-spacing:-.04em;margin-bottom:var(--spacing-18)}
+.face-desc{font-size:18px;font-weight:200;line-height:1.5;color:var(--color-silver-mist);margin-bottom:var(--spacing-24);max-width:480px}
+.hints{list-style:none;padding:0;display:flex;flex-direction:column;gap:var(--spacing-12)}
+.hints li{font-size:15px;font-weight:200;line-height:1.5;color:var(--color-silver-mist)}
+.hints li span{font-size:12px;font-weight:600;letter-spacing:.025em;text-transform:uppercase;color:var(--color-saffron-spark);margin-right:10px}
+
+/* Simulator controls — bare typographic grid on black */
+.sim-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--spacing-24) var(--spacing-36)}
+.ctrl{display:flex;flex-direction:column;gap:10px}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline}
+.ctrl-head span{font-size:12px;font-weight:600;letter-spacing:.025em;text-transform:uppercase;color:var(--color-ash-gray)}
+.ctrl-head b{font-size:15px;font-weight:400;color:#fff}
+.ctrl input[type=range]{width:100%;accent-color:var(--color-electric-iris);cursor:pointer;height:4px;background:#222}
+.sim-togs{display:flex;flex-wrap:wrap;gap:var(--spacing-24);margin-top:var(--spacing-30);align-items:center}
+.tog-link{background:none;border:none;padding:0;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:.025em;text-transform:uppercase;color:var(--color-ash-gray);display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+.tog-link i{width:8px;height:8px;border-radius:9999px;background:#333;display:inline-block;transition:background .2s}
+.tog-link.on{color:#fff}
+.tog-link.on i{background:var(--color-electric-iris)}
+.tog-link.warn.on i{background:var(--color-saffron-spark)}
+
+/* All-3 Zigzag Overview */
+.all-head{padding:var(--spacing-36) 0 var(--spacing-36)}
+.all-head h2{font-size:48px;font-weight:400;letter-spacing:-.04em;line-height:1.1}
+.tri-list{display:flex;flex-direction:column;gap:var(--spacing-96);padding-bottom:120px}
+.tri-row{display:grid;grid-template-columns:1.25fr .75fr;gap:var(--spacing-60);align-items:center;cursor:pointer}
+.tri-row.rev{grid-template-columns:.75fr 1.25fr}
+.tri-row.rev .tri-stage{order:2}
+.tri-stage{width:100%}
+.tri-stage .stage>*{pointer-events:none}
+.tri-meta h3{font-size:36px;font-weight:400;letter-spacing:-.04em;line-height:1.15;margin:var(--spacing-12) 0 var(--spacing-18)}
+.tri-meta p{font-size:18px;font-weight:200;line-height:1.5;color:var(--color-silver-mist);margin-bottom:var(--spacing-18)}
+.tri-meta .open-link{font-size:14px;font-weight:600;letter-spacing:.025em;text-transform:uppercase;color:var(--color-saffron-spark)}
+
+/* Fullscreen modal */
+#fs{position:fixed;inset:0;background:#000;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:3vmin}
+#fs.open{display:flex}
+#fs-stage{width:min(100%,calc(92vh * 20 / 9))}
+#fs-close{position:fixed;top:24px;right:30px;background:none;border:none;color:var(--color-ash-gray);font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+#fs-close:hover{color:#fff}
+
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,16px);background:var(--color-electric-iris);color:#fff;padding:10px 18px;border-radius:9999px;font-size:13px;font-weight:600;letter-spacing:.025em;opacity:0;transition:.25s;pointer-events:none;z-index:80}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:920px){
+  .intro,.split,.tri-row,.tri-row.rev{grid-template-columns:1fr}
+  .tri-row.rev .tri-stage{order:0}
+  .nav-links{gap:16px}
+  .sim-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <defs><linearGradient id="nav-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8052ff"/><stop offset="100%" stop-color="#15846e"/></linearGradient></defs>
+        <polygon points="12,2 22,20 2,20" fill="url(#nav-lg)"/>
+        <polygon points="12,8 17,18 7,18" fill="#000"/>
+      </svg>
+      <span>DALA × VOLTDOCK</span>
+    </a>
+    <div class="nav-links" id="navLinks"></div>
+    <button class="cta" id="btnFs" type="button">FULLSCREEN</button>
+  </nav>
+
+  <section class="intro" id="top">
+    <div>
+      <div class="eyebrow">DESIGN.MD · THREE CLOCK FACES</div>
+      <h1>Constellations on black velvet.</h1>
+    </div>
+    <p class="intro-body">
+      严格遵循 <strong>Dala</strong> 暗黑虚空设计规范打造的三款横屏充电表盘：纯黑 <strong>#000000</strong> 零卡片画布、Weight 400 雕塑级大字排版（-0.04em 紧字距）、Weight 200 极细正文、单一 <strong>#8052ff</strong> 靛紫胶囊动作，以及实时响应手机状态的<strong>3D 发光正四棱锥星群</strong>（带自然光学光晕）。
+    </p>
+  </section>
+
+  <section class="stage-shell">
+    <div class="stage" id="heroStage"></div>
+    <div class="dots-row" id="heroDots"></div>
+  </section>
+
+  <section class="split">
+    <div>
+      <div class="eyebrow" id="metaNum"></div>
+      <h2 class="face-h" id="metaTitle"></h2>
+      <p class="face-desc" id="metaDesc"></p>
+      <ul class="hints" id="metaHints"></ul>
+    </div>
+    <div>
+      <div class="eyebrow">DEVICE TELEMETRY SIMULATOR</div>
+      <div class="sim-grid" id="simGrid"></div>
+      <div class="sim-togs" id="simTogs"></div>
+    </div>
+  </section>
+
+  <section class="all-head" id="overview">
+    <div class="eyebrow">COMPLETE COLLECTION · 01 — 03</div>
+    <h2>Three layouts. One void.</h2>
+  </section>
+  <section class="tri-list" id="triList"></section>
+</div>
+
+<div id="fs">
+  <button id="fs-close" type="button">CLOSE · ESC</button>
+  <div class="stage" id="fs-stage"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="../clockfaces/runtime.js"></script>
+<script src="faces-dala.js"></script>
+<script>
+(function(){
+  const $ = (s) => document.querySelector(s);
+  const D = VD.device;
+  VD.toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 1500); };
+
+  const META = [
+    {
+      id: 'dala-constellation',
+      nav: '01 Constellation',
+      num: 'FACE 01 · HERO ASYMMETRIC SPLIT',
+      title: 'Dala 01 · 智域星云',
+      desc: '经典 Dala 左文右图双栏构图：左侧悬浮 400 字重巨型时间与 200 极细遥测文案，右侧由 132 枚 3D 自转彩色正四棱锥组成有机脑型星云，每枚粒子自带柔和自然光晕，随电量盈亏明暗呼吸。',
+      hints: [
+        ['TAP PILL', '点击靛紫胶囊按钮触发星云脉动波，并在「电量洞察 / 温控日程 / 声景」间切换'],
+        ['TAP CLOUD', '直接点击右侧正四棱锥星云，发光晶体如星尘般放射散开后再自然聚拢'],
+        ['TAP TIME / NAV', '点击大数字或顶栏幽灵按钮切换 24H/12H 与秒数显示'],
+      ],
+    },
+    {
+      id: 'dala-orbital',
+      nav: '02 Orbital',
+      num: 'FACE 02 · ZIGZAG ANALOG-ORBITAL',
+      title: 'Dala 02 · 轨道日晷',
+      desc: '反向左图右文布局：左侧彻底摒弃圆形表框，完全以 60 枚带自然光晕的 3D 翻滚正四棱锥与立体棱面晶体指针构成星轨表盘；充电时外围虚空持续向星环汇聚发光正四棱锥。',
+      hints: [
+        ['TAP PILL', '点击靛紫胶囊一键启停 25 分钟专注番茄钟，轮播圆点同步切换'],
+        ['TAP ORBIT / VORTEX / ARC', '点击顶栏幽灵字切换「星环 / 螺旋 / 弧形」三种正四棱锥阵型'],
+        ['TAP DIAL', '轻触左侧星轨表盘触发 60 枚正四棱锥依次 180° 翻转的星链波动'],
+      ],
+    },
+    {
+      id: 'dala-monolith',
+      nav: '03 Monolith',
+      num: 'FACE 03 · SCULPTURAL TYPOGRAPHY',
+      title: 'Dala 03 · 浮字纪元',
+      desc: '致敬 Dala 113px 刊物式巨字哲学：左上与右下错落悬浮超大时/分雕塑数字，一条由 96 枚发光 3D 正四棱锥织成的对角能量星河横贯虚空，随充电功率与音乐律动。',
+      hints: [
+        ['TAP PILL', '点击靛紫胶囊在「能量星河 / 环绕光晕 / 静谧星尘」三种形态间平滑变形'],
+        ['TAP POWER / THERMAL / AUDIO', '切换右上角 200 字重极细叙事信息流，零卡片无边框'],
+        ['TAP HH / MM', '轻触巨型数字切换 24H/12H 并向四周迸发琥珀色 #ffb829 正四棱锥光晕火花'],
+      ],
+    },
+  ];
+
+  let cur = 0, heroH = null, fsH = null;
+  const navLinks = $('#navLinks'), heroDots = $('#heroDots');
+
+  META.forEach((m, i) => {
+    const b = document.createElement('button');
+    b.className = 'nav-btn'; b.textContent = m.nav; b.onclick = () => select(i);
+    navLinks.append(b);
+    const d = document.createElement('button');
+    d.className = 'c-dot'; d.setAttribute('aria-label', m.title); d.onclick = () => select(i);
+    heroDots.append(d);
+  });
+
+  function select(i) {
+    cur = (i + META.length) % META.length;
+    const m = META[cur], face = VD.byId[m.id];
+    if (heroH) { heroH.destroy(); heroH = null; }
+    heroH = VD.mount(face, $('#heroStage'), { interactive: true });
+    $('#metaNum').textContent = m.num;
+    $('#metaTitle').textContent = m.title;
+    $('#metaDesc').textContent = m.desc;
+    $('#metaHints').innerHTML = m.hints.map(([k, v]) => `<li><span>${k}</span>${v}</li>`).join('');
+    [...navLinks.children].forEach((b, idx) => b.classList.toggle('on', idx === cur));
+    [...heroDots.children].forEach((d, idx) => d.classList.toggle('on', idx === cur));
+  }
+
+  // Telemetry Simulator
+  const simGrid = $('#simGrid'), simTogs = $('#simTogs');
+  function addRange(label, min, max, step, get, set, fmt) {
+    const box = document.createElement('div'); box.className = 'ctrl';
+    const head = document.createElement('div'); head.className = 'ctrl-head';
+    const sp = document.createElement('span'); sp.textContent = label;
+    const bv = document.createElement('b');
+    const inp = document.createElement('input'); inp.type = 'range'; inp.min = min; inp.max = max; inp.step = step; inp.value = get();
+    const upd = () => { bv.textContent = fmt(+inp.value); };
+    inp.oninput = () => { set(+inp.value); upd(); };
+    upd();
+    head.append(sp, bv); box.append(head, inp); simGrid.append(box);
+    return { inp, upd };
+  }
+  function addToggle(label, get, set, warn) {
+    const b = document.createElement('button'); b.type = 'button';
+    b.className = 'tog-link' + (warn ? ' warn' : '') + (get() ? ' on' : '');
+    b.innerHTML = `<i></i><span>${label}</span>`;
+    b.onclick = () => { set(!get()); b.classList.toggle('on', get()); };
+    simTogs.append(b);
+    return b;
+  }
+
+  const rBat = addRange('Battery', 0, 100, 1, () => Math.round(D.battery * 100), (v) => { D.battery = v / 100; }, (v) => v + '%');
+  const rWatt = addRange('Charge Power', 0, 65, 0.5, () => D.watts, (v) => { D.watts = v; }, (v) => v.toFixed(1) + ' W');
+  const rTemp = addRange('Cell Temp', 20, 48, 0.5, () => D.temp, (v) => { D.temp = v; }, (v) => v.toFixed(1) + ' °C');
+  const rLight = addRange('Ambient Light', 0, 100, 1, () => Math.round(D.light * 100), (v) => { D.light = v / 100; }, (v) => v < 20 ? v + '% · NIGHT' : v + '%');
+  addRange('Gyro Tilt', -100, 100, 1, () => Math.round(D.tilt * 100), (v) => { D.tilt = v / 100; }, (v) => (v / 100).toFixed(2));
+  addRange('Time Offset', 0, 1439, 1, () => 0, (v) => { D.offsetMs = v * 60000 - (Date.now() - new Date().setHours(0, 0, 0, 0)); }, (v) => String(Math.floor(v / 60)).padStart(2, '0') + ':' + String(v % 60).padStart(2, '0'));
+
+  const tChg = addToggle('Charging', () => D.charging, (v) => { D.charging = v; });
+  const tMus = addToggle('Music Playing', () => D.music, (v) => { D.music = v; });
+
+  // Quick scenario presets (ghost links)
+  function addPreset(label, fn) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'nav-btn'; b.textContent = label;
+    b.onclick = () => {
+      fn();
+      rBat.inp.value = Math.round(D.battery * 100); rBat.upd();
+      rWatt.inp.value = D.watts; rWatt.upd();
+      rTemp.inp.value = D.temp; rTemp.upd();
+      rLight.inp.value = Math.round(D.light * 100); rLight.upd();
+      tChg.classList.toggle('on', D.charging);
+      tMus.classList.toggle('on', D.music);
+      VD.toast('场景已切换 · ' + label);
+    };
+    simTogs.append(b);
+  }
+  addPreset('60W Fast', () => { D.charging = true; D.watts = 60; D.battery = 0.72; D.temp = 41.5; D.light = 0.6; });
+  addPreset('Low 12%', () => { D.charging = false; D.watts = 0; D.battery = 0.12; D.temp = 27; D.light = 0.45; });
+  addPreset('Night OLED', () => { D.charging = true; D.watts = 15; D.battery = 0.85; D.temp = 29; D.light = 0.08; });
+
+  // Zigzag all-3 live preview
+  const triList = $('#triList');
+  META.forEach((m, i) => {
+    const row = document.createElement('div');
+    row.className = 'tri-row' + (i % 2 === 1 ? ' rev' : '');
+    const stWrap = document.createElement('div'); stWrap.className = 'tri-stage';
+    const st = document.createElement('div'); st.className = 'stage';
+    stWrap.append(st);
+    const meta = document.createElement('div'); meta.className = 'tri-meta';
+    meta.innerHTML = `<div class="eyebrow">${m.num}</div><h3>${m.title}</h3><p>${m.desc}</p><span class="open-link">LOAD INTO INTERACTIVE STAGE ↑</span>`;
+    row.append(stWrap, meta);
+    triList.append(row);
+    VD.mount(VD.byId[m.id], st, { fps: 24, interactive: false });
+    row.onclick = () => { select(i); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  });
+
+  // Fullscreen modal
+  function openFs() {
+    if (fsH) { fsH.destroy(); fsH = null; }
+    $('#fs').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    fsH = VD.mount(VD.byId[META[cur].id], $('#fs-stage'), { interactive: true });
+  }
+  function closeFs() {
+    if (fsH) { fsH.destroy(); fsH = null; }
+    $('#fs').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  $('#btnFs').onclick = openFs;
+  $('#fs-close').onclick = closeFs;
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && $('#fs').classList.contains('open')) closeFs();
+    if (e.key === 'ArrowRight' && !$('#fs').classList.contains('open')) select(cur + 1);
+    if (e.key === 'ArrowLeft' && !$('#fs').classList.contains('open')) select(cur - 1);
+  });
+
+  select(0);
+})();
+</script>
+</body>
+</html>

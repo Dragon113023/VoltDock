@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VoltDock Atelier — 15 Clock Faces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;800&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #070709;
+  --surface: #101115;
+  --border: rgba(255,255,255,0.085);
+  --border-hi: rgba(255,255,255,0.18);
+  --ink: #F4F3EE;
+  --muted: rgba(244,243,238,0.48);
+  --dim: rgba(244,243,238,0.28);
+  --accent: #FF5A26;
+  --font: "Inter", "SF Pro Display", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+.shell {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 24px 32px 64px;
+}
+
+/* Top Exhibition Bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.brand h1 {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.brand span {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.seg-group {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.035);
+  border: 1px solid var(--border);
+  gap: 2px;
+}
+.seg-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: 500 11.5px/1 var(--font);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all .18s;
+}
+.seg-btn:hover { color: var(--ink); }
+.seg-btn.active {
+  background: rgba(255,255,255,0.13);
+  color: var(--ink);
+}
+.seg-btn .badge-new {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.view-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.pill-btn {
+  appearance: none;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: 500 12px/1 var(--font);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: color .2s, border-color .2s, background .2s, transform .15s;
+}
+.pill-btn:hover { color: var(--ink); border-color: var(--border-hi); }
+.pill-btn.active {
+  background: var(--ink);
+  color: #090A0C;
+  border-color: var(--ink);
+}
+.pill-btn:active { transform: scale(0.97); }
+
+/* Face Tabs */
+.tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 22px 0 24px;
+}
+.tab {
+  appearance: none;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 14px;
+  color: var(--muted);
+  font: 400 12px/1 var(--font);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all .2s cubic-bezier(.22,1,.36,1);
+}
+.tab b {
+  font-weight: 600;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  opacity: 0.45;
+  font-variant-numeric: tabular-nums;
+}
+.tab em {
+  font-style: normal;
+  font-size: 11px;
+  opacity: 0.52;
+}
+.tab:hover {
+  color: var(--ink);
+  border-color: var(--border-hi);
+  background: rgba(255,255,255,0.05);
+}
+.tab.on {
+  background: var(--ink);
+  color: #08090B;
+  border-color: var(--ink);
+}
+.tab.on b, .tab.on em { opacity: 0.68; }
+
+/* Precision Chamfered Titanium Phone Bezel (20:9 Landscape) */
+.showcase-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.phone-bezel {
+  position: relative;
+  width: min(100%, 1040px);
+  padding: 13px;
+  border-radius: 42px;
+  background: linear-gradient(145deg, #2C2E35 0%, #15161B 48%, #25272E 100%);
+  box-shadow:
+    0 36px 90px -24px rgba(0,0,0,0.88),
+    0 0 0 1px rgba(255,255,255,0.12),
+    inset 0 1px 1px rgba(255,255,255,0.22),
+    inset 0 -1px 2px rgba(0,0,0,0.65);
+}
+.phone-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 20 / 9;
+  container-type: size;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+  transition: filter .35s ease;
+}
+.phone-screen.night-red { filter: url(#voltdock-night-red); }
+.at-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.stage-nav-row {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.side-arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.03);
+  color: var(--muted);
+  font-size: 20px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: all .2s;
+}
+.side-arrow:hover { color: var(--ink); border-color: var(--border-hi); background: rgba(255,255,255,0.07); }
+
+/* Face Meta Bar */
+.face-caption {
+  width: min(100%, 1040px);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: end;
+  margin-top: 24px;
+  padding: 0 4px;
+}
+.cap-left .cap-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.cap-left h2 {
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.cap-left h2 span {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--muted);
+}
+.cap-left p {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.cap-hint {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: rgba(244,243,238,0.68);
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+}
+.cap-hint b {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--dim);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+/* Telemetry & Audio Simulator Dock */
+.sim-dock {
+  width: min(100%, 1040px);
+  margin-top: 22px;
+  padding: 18px 22px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sim-sliders {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px 22px;
+}
+.ctrl {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.ctrl-h {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.ctrl-h b {
+  color: var(--ink);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.ctrl input[type=range] {
+  width: 100%;
+  accent-color: var(--ink);
+  cursor: pointer;
+  height: 4px;
+}
+.sim-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.tog {
+  appearance: none;
+  background: rgba(255,255,255,0.035);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font: 500 12px/1 var(--font);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all .18s;
+}
+.tog i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.22);
+}
+.tog.on {
+  color: var(--ink);
+  border-color: var(--border-hi);
+  background: rgba(255,255,255,0.09);
+}
+.tog.on i { background: #34D399; box-shadow: 0 0 8px rgba(52,211,153,0.7); }
+.tog.red.on i { background: #FF3B30; box-shadow: 0 0 8px rgba(255,59,48,0.8); }
+.tog.sound.on i { background: #FF5A26; box-shadow: 0 0 8px rgba(255,90,38,0.85); }
+
+/* Live Gallery Grid Mode */
+.grid-wrap {
+  display: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px 20px;
+  margin-top: 26px;
+}
+.grid-wrap.cols-2 { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.grid-wrap.show { display: grid; }
+.showcase-wrap.hide { display: none; }
+
+.g-card {
+  cursor: pointer;
+  transition: transform .28s cubic-bezier(.22,1,.36,1);
+}
+.g-card:hover { transform: translateY(-4px); }
+.g-bezel {
+  padding: 6px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #2A2C33, #131418 55%, #23252C);
+  box-shadow: 0 20px 44px -18px rgba(0,0,0,0.82), 0 0 0 1px rgba(255,255,255,0.1);
+}
+.grid-wrap.cols-2 .g-bezel { padding: 8px; border-radius: 26px; }
+.g-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 20 / 9;
+  container-type: size;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #050507;
+}
+.grid-wrap.cols-2 .g-stage { border-radius: 19px; }
+.g-stage.night-red { filter: url(#voltdock-night-red); }
+.g-stage > * { pointer-events: none; }
+.g-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 10px 4px 0;
+}
+.g-meta-l {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.g-meta-l .num {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.g-meta-l h3 {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.g-meta-l span {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 300;
+}
+.g-meta-r {
+  font-size: 11px;
+  color: var(--dim);
+  letter-spacing: 0.06em;
+}
+
+/* Fullscreen Cinema Modal */
+#fsModal {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 90;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5vmin;
+}
+#fsModal.open { display: flex; }
+#fsStage {
+  position: relative;
+  width: min(100%, calc(92vh * 20 / 9));
+  aspect-ratio: 20 / 9;
+  container-type: size;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.1);
+}
+#fsStage.night-red { filter: url(#voltdock-night-red); }
+#fsClose {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 95;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.16);
+  color: #fff;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font: 500 12px/1 var(--font);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+@media (max-width: 1160px) {
+  .grid-wrap { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 960px) {
+  .shell { padding: 18px 16px 48px; }
+  .side-arrow { display: none; }
+  .face-caption { grid-template-columns: 1fr; }
+  .sim-sliders { grid-template-columns: repeat(2, 1fr); }
+  .grid-wrap, .grid-wrap.cols-2 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Exact VoltDock GPU Night-Red ColorMatrix Filter -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="voltdock-night-red" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="
+        0.34 0.54 0.12 0 0
+        0.04 0.06 0.01 0 0
+        0.01 0.02 0.01 0 0
+        0    0    0    1 0"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <h1>VoltDock Atelier</h1>
+      <span>15 款横屏待机表盘 · 20:9 预览</span>
+    </div>
+    <div class="topbar-right">
+      <div class="seg-group" id="setSwitch">
+        <button class="seg-btn active" data-set="2" type="button"><span class="badge-new"></span>第 2 辑 · 新款 07–15</button>
+        <button class="seg-btn" data-set="1" type="button">第 1 辑 · 01–06</button>
+        <button class="seg-btn" data-set="all" type="button">全部 15 款</button>
+      </div>
+      <div class="view-actions">
+        <button class="pill-btn" id="btnModeSingle" type="button">单屏精赏</button>
+        <button class="pill-btn active" id="btnModeGrid" type="button">同屏总览</button>
+        <button class="pill-btn" id="btnFs" type="button">全屏预览</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="faceTabs"></nav>
+
+  <!-- Single Interactive Showcase -->
+  <section class="showcase-wrap hide" id="showcaseWrap">
+    <div class="stage-nav-row">
+      <button class="side-arrow" id="btnPrev" type="button" aria-label="Previous">‹</button>
+      <div class="phone-bezel">
+        <div class="phone-screen" id="heroStage"></div>
+      </div>
+      <button class="side-arrow" id="btnNext" type="button" aria-label="Next">›</button>
+    </div>
+
+    <div class="face-caption">
+      <div class="cap-left">
+        <div class="cap-tag" id="capTag"></div>
+        <h2><span id="capName" style="color:var(--ink);font-size:inherit;font-weight:500;"></span><span id="capZh"></span></h2>
+        <p id="capDesc"></p>
+      </div>
+      <div class="cap-hint">
+        <b>INTERACTION</b>
+        <span id="capHint"></span>
+      </div>
+    </div>
+
+    <div class="sim-dock">
+      <div class="sim-sliders">
+        <label class="ctrl">
+          <span class="ctrl-h"><span>电量</span><b id="vBat">84%</b></span>
+          <input id="rBat" type="range" min="5" max="100" step="1" value="84">
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-h"><span>充电功率</span><b id="vWatts">33W</b></span>
+          <input id="rWatts" type="range" min="5" max="120" step="1" value="33">
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-h"><span>全天时段 / 光照</span><b id="vDay">实时</b></span>
+          <input id="rDay" type="range" min="-1" max="23.9" step="0.1" value="-1">
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-h"><span>陀螺仪倾斜</span><b id="vTilt">0°</b></span>
+          <input id="rTilt" type="range" min="-1" max="1" step="0.02" value="0">
+        </label>
+      </div>
+      <div class="sim-toggles">
+        <button class="tog on" id="tCharge" type="button"><i></i><span>充电中</span></button>
+        <button class="tog on" id="tMusic" type="button"><i></i><span>音乐播放</span></button>
+        <button class="tog" id="tNextTrack" type="button"><span>切歌 ›</span></button>
+        <button class="tog sound" id="tSound" type="button"><i></i><span>环境音试听</span></button>
+        <button class="tog on" id="t24h" type="button"><i></i><span>24 小时制</span></button>
+        <button class="tog red" id="tNight" type="button"><i></i><span>夜间红光护眼</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Comparison Grid (3x3 for New 9, 2x3 for First 6, 3x5 with WebGL pooling for All 15) -->
+  <section class="grid-wrap show" id="gridWrap"></section>
+</div>
+
+<!-- Fullscreen Cinema Modal -->
+<div id="fsModal">
+  <button id="fsClose" type="button">退出全屏 · ESC</button>
+  <div id="fsStage"></div>
+</div>
+
+<script src="engine.js"></script>
+<!-- Collection I: 01 - 06 -->
+<script src="face-solstice.js"></script>
+<script src="face-orbita.js"></script>
+<script src="face-ferro.js"></script>
+<script src="face-nagra.js"></script>
+<script src="face-corona.js"></script>
+<script src="face-obelisk.js"></script>
+<!-- Collection II: 07 - 15 (9 Brand-New Faces) -->
+<script src="face-meridian.js"></script>
+<script src="face-turbine.js"></script>
+<script src="face-chroma.js"></script>
+<script src="face-pendulum.js"></script>
+<script src="face-solari.js"></script>
+<script src="face-phosphor.js"></script>
+<script src="face-kintsugi.js"></script>
+<script src="face-silk.js"></script>
+<script src="face-eink.js"></script>
+<script>
+(function () {
+  const AT = window.ATELIER;
+  const $ = (s) => document.querySelector(s);
+  const allFaces = AT.faces;
+
+  // Assign global display numbers 01..15
+  allFaces.forEach((f, i) => { f.num = i + 1; });
+
+  let activeSet = '2';     // '2' (07-15 new), '1' (01-06), 'all' (01-15)
+  let viewMode = 'grid';   // Default to crisp 3x3 overview of the 9 brand-new faces!
+  let curGlobalIdx = 6;    // Default focused face = 07 MERIDIAN
+  let heroHandle = null;
+  let fsHandle = null;
+  let gridObserver = null;
+  let gridSlots = [];
+
+  const tabsEl = $('#faceTabs');
+  const heroStage = $('#heroStage');
+  const showcaseWrap = $('#showcaseWrap');
+  const gridWrap = $('#gridWrap');
+
+  function getFilteredFaces() {
+    if (activeSet === '1') return allFaces.slice(0, 6);
+    if (activeSet === '2') return allFaces.slice(6);
+    return allFaces;
+  }
+
+  function syncNightFilter() {
+    const on = AT.state.nightRed;
+    heroStage.classList.toggle('night-red', on);
+    $('#fsStage').classList.toggle('night-red', on);
+    document.querySelectorAll('.g-stage').forEach((el) => el.classList.toggle('night-red', on));
+  }
+
+  function destroyGrid() {
+    if (gridObserver) { gridObserver.disconnect(); gridObserver = null; }
+    gridSlots.forEach((sl) => { if (sl.handle) { sl.handle.destroy(); sl.handle = null; } });
+    gridSlots = [];
+    gridWrap.innerHTML = '';
+  }
+
+  function destroyHero() {
+    if (heroHandle) { heroHandle.destroy(); heroHandle = null; }
+  }
+
+  function rebuildTabs() {
+    tabsEl.innerHTML = '';
+    const list = getFilteredFaces();
+    list.forEach((f) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab' + (f.num - 1 === curGlobalIdx ? ' on' : '');
+      b.innerHTML = `<b>${AT.pad(f.num)}</b><span>${f.name}</span><em>${f.zh}</em>`;
+      b.onclick = () => {
+        curGlobalIdx = f.num - 1;
+        if (viewMode === 'grid') setViewMode('single');
+        else selectFace(curGlobalIdx);
+      };
+      tabsEl.appendChild(b);
+    });
+  }
+
+  function selectFace(globalIdx) {
+    const list = getFilteredFaces();
+    curGlobalIdx = (globalIdx + allFaces.length) % allFaces.length;
+    const f = allFaces[curGlobalIdx];
+    // If selected face isn't inside current set filter, switch filter to 'all'
+    if (!list.includes(f)) {
+      activeSet = 'all';
+      syncSetButtons();
+    }
+    rebuildTabs();
+
+    $('#capTag').textContent = `${AT.pad(f.num)} · ${f.tag}`;
+    $('#capName').textContent = f.name;
+    $('#capZh').textContent = f.zh;
+    $('#capDesc').textContent = f.desc;
+    $('#capHint').textContent = f.hint;
+
+    if (viewMode === 'single') {
+      destroyHero();
+      heroHandle = AT.mount(f, heroStage, { interactive: true, maxDpr: 2 });
+      syncNightFilter();
+    }
+  }
+
+  function stepInSet(dir) {
+    const list = getFilteredFaces();
+    const pos = list.findIndex((f) => f.num - 1 === curGlobalIdx);
+    const nextPos = pos < 0 ? 0 : (pos + dir + list.length) % list.length;
+    selectFace(list[nextPos].num - 1);
+  }
+
+  // Viewport-pooled Grid builder (prevents WebGL context exhaustion across 15 faces!)
+  function buildGrid() {
+    destroyHero();
+    destroyGrid();
+    const list = getFilteredFaces();
+    gridWrap.classList.toggle('cols-2', list.length <= 6);
+
+    const mountSlot = (sl) => {
+      if (sl.handle) return;
+      sl.handle = AT.mount(sl.face, sl.stage, { interactive: false, fps: 30, maxDpr: 1.25 });
+    };
+    const unmountSlot = (sl) => {
+      if (!sl.handle) return;
+      sl.handle.destroy();
+      sl.handle = null;
+    };
+
+    // For <= 9 cards (only max 4 WebGL contexts), mount immediately for instant crispness;
+    // for All 15 (8 WebGL contexts), use IntersectionObserver pooling so scrolling stays 100% glitch-free!
+    const usePooling = list.length > 9;
+    if (usePooling) {
+      gridObserver = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          const sl = en.target._slot;
+          if (!sl) return;
+          if (en.isIntersecting) mountSlot(sl);
+          else unmountSlot(sl);
+        });
+      }, { rootMargin: '160px 0px' });
+    }
+
+    list.forEach((f) => {
+      const card = document.createElement('div');
+      card.className = 'g-card';
+      card.innerHTML = `
+        <div class="g-bezel"><div class="g-stage"></div></div>
+        <div class="g-meta">
+          <div class="g-meta-l">
+            <span class="num">${AT.pad(f.num)}</span>
+            <h3>${f.name}</h3>
+            <span>${f.zh}</span>
+          </div>
+          <div class="g-meta-r">点击交互 →</div>
+        </div>
+      `;
+      const st = card.querySelector('.g-stage');
+      gridWrap.appendChild(card);
+
+      const slot = { face: f, stage: st, handle: null };
+      st._slot = slot;
+      gridSlots.push(slot);
+
+      if (usePooling) gridObserver.observe(st);
+      else mountSlot(slot);
+
+      card.onclick = () => {
+        curGlobalIdx = f.num - 1;
+        setViewMode('single');
+      };
+    });
+    syncNightFilter();
+  }
+
+  function syncSetButtons() {
+    document.querySelectorAll('#setSwitch .seg-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.set === activeSet);
+    });
+  }
+
+  function setCollection(setId) {
+    activeSet = setId;
+    syncSetButtons();
+    const list = getFilteredFaces();
+    if (!list.some((f) => f.num - 1 === curGlobalIdx)) {
+      curGlobalIdx = list[0].num - 1;
+    }
+    if (viewMode === 'grid') {
+      buildGrid();
+    } else {
+      selectFace(curGlobalIdx);
+    }
+  }
+
+  function setViewMode(mode) {
+    viewMode = mode;
+    $('#btnModeSingle').classList.toggle('active', mode === 'single');
+    $('#btnModeGrid').classList.toggle('active', mode === 'grid');
+    showcaseWrap.classList.toggle('hide', mode === 'grid');
+    gridWrap.classList.toggle('show', mode === 'grid');
+    tabsEl.style.display = mode === 'grid' ? 'none' : 'flex';
+
+    if (mode === 'grid') {
+      buildGrid();
+    } else {
+      destroyGrid();
+      selectFace(curGlobalIdx);
+    }
+  }
+
+  document.querySelectorAll('#setSwitch .seg-btn').forEach((b) => {
+    b.onclick = () => setCollection(b.dataset.set);
+  });
+
+  $('#btnModeSingle').onclick = () => setViewMode('single');
+  $('#btnModeGrid').onclick = () => setViewMode('grid');
+  $('#btnPrev').onclick = () => stepInSet(-1);
+  $('#btnNext').onclick = () => stepInSet(1);
+
+  // Fullscreen Cinema Mode
+  function openFs() {
+    if (heroHandle) heroHandle.setActive(false);
+    gridSlots.forEach((sl) => sl.handle && sl.handle.setActive(false));
+    $('#fsModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (fsHandle) fsHandle.destroy();
+    fsHandle = AT.mount(allFaces[curGlobalIdx], $('#fsStage'), { interactive: true, maxDpr: 2 });
+    syncNightFilter();
+  }
+  function closeFs() {
+    if (fsHandle) { fsHandle.destroy(); fsHandle = null; }
+    $('#fsModal').classList.remove('open');
+    document.body.style.overflow = '';
+    if (heroHandle) heroHandle.setActive(true);
+    gridSlots.forEach((sl) => sl.handle && sl.handle.setActive(true));
+  }
+  $('#btnFs').onclick = openFs;
+  $('#fsClose').onclick = closeFs;
+
+  // Keyboard shortcuts
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && $('#fsModal').classList.contains('open')) { closeFs(); return; }
+    if (e.key === 'ArrowRight' && viewMode === 'single') stepInSet(1);
+    if (e.key === 'ArrowLeft' && viewMode === 'single') stepInSet(-1);
+    if (e.key >= '1' && e.key <= '9') {
+      const list = getFilteredFaces();
+      const idx = Number(e.key) - 1;
+      if (idx < list.length) {
+        curGlobalIdx = list[idx].num - 1;
+        setViewMode('single');
+      }
+    }
+  });
+
+  // Live Simulator Wiring
+  const rBat = $('#rBat'), rWatts = $('#rWatts'), rDay = $('#rDay'), rTilt = $('#rTilt');
+  rBat.oninput = () => {
+    AT.state.battery = Number(rBat.value) / 100;
+    $('#vBat').textContent = `${rBat.value}%`;
+  };
+  rWatts.oninput = () => {
+    AT.state.watts = Number(rWatts.value);
+    $('#vWatts').textContent = `${rWatts.value}W`;
+  };
+  rDay.oninput = () => {
+    const v = Number(rDay.value);
+    AT.state.dayOverride = v < 0 ? -1 : v;
+    if (v < 0) {
+      $('#vDay').textContent = '实时';
+    } else {
+      const hh = Math.floor(v), mm = Math.round((v - hh) * 60) % 60;
+      $('#vDay').textContent = `${AT.pad(hh)}:${AT.pad(mm)}`;
+    }
+  };
+  rTilt.oninput = () => {
+    const v = Number(rTilt.value);
+    AT.state.tiltX = v;
+    $('#vTilt').textContent = `${Math.round(v * 35)}°`;
+  };
+
+  function bindTog(sel, get, toggle) {
+    const el = $(sel);
+    const sync = () => el.classList.toggle('on', !!get());
+    el.onclick = () => { toggle(); sync(); };
+    sync();
+    return sync;
+  }
+
+  bindTog('#tCharge', () => AT.state.charging, () => { AT.state.charging = !AT.state.charging; });
+  const syncMusicBtn = bindTog('#tMusic', () => AT.state.musicPlaying, () => { AT.togglePlay(); });
+  $('#tNextTrack').onclick = () => { AT.nextTrack(1); syncMusicBtn(); };
+  bindTog('#tSound', () => AT.state.soundEnabled, () => { AT.setSound(!AT.state.soundEnabled); });
+  bindTog('#t24h', () => AT.state.use24h, () => { AT.state.use24h = !AT.state.use24h; });
+  bindTog('#tNight', () => AT.state.nightRed, () => { AT.state.nightRed = !AT.state.nightRed; syncNightFilter(); });
+  AT.onState(() => { syncMusicBtn(); });
+
+  // Deep link support (?set=1|2|all, ?mode=single|grid, ?face=id|index)
+  const params = new URLSearchParams(location.search);
+  const sParam = params.get('set');
+  if (sParam === '1' || sParam === '2' || sParam === 'all') activeSet = sParam;
+  const fParam = params.get('face');
+  if (fParam !== null) {
+    const idx = isNaN(Number(fParam))
+      ? allFaces.findIndex((x) => x.id === fParam)
+      : Number(fParam);
+    if (idx >= 0 && idx < allFaces.length) {
+      curGlobalIdx = idx;
+      viewMode = 'single';
+    }
+  }
+  const mParam = params.get('mode');
+  if (mParam === 'single' || mParam === 'grid') viewMode = mParam;
+
+  syncSetButtons();
+  setViewMode(viewMode);
+})();
+</script>
+</body>
+</html>

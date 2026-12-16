@@ -1,0 +1,10 @@
+<resources>
+    <string name="standby_cd_charging">Charging</string>
+    <string name="standby_cd_night_red">Toggle Night Red Mode</string>
+    <string name="standby_cd_settings">Open Settings</string>
+    <string name="standby_cd_exit">Exit StandBy</string>
+    <string name="standby_cd_next_alarm">Next Alarm</string>
+    <string name="standby_brightness_label">Brightness %1$d%%</string>
+    <string name="standby_night_brightness_label">Night Brightness %1$d%%</string>
+    <string name="standby_gesture_hint">Swipe up/down to adjust brightness · Double-tap to exit</string>
+</resources>

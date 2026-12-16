@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VoltDock · 57 Clock Faces — Design Prototype</title>
+<style>
+:root{--ink:#111113;--mut:#77777c;--line:#dcdad3;--bg:#f3f1ec;--acc:#ff4d1c}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Inter","SF Pro Display","Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.face-root{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;user-select:none;-webkit-user-select:none}
+.stage{position:relative;aspect-ratio:20/9;container-type:size;overflow:hidden;background:#000}
+header{display:grid;grid-template-columns:1.4fr 1fr;gap:4vw;padding:6vh 4vw 4vh;border-bottom:1px solid var(--ink);align-items:end}
+h1{font-size:clamp(44px,9vw,148px);line-height:.84;letter-spacing:-.05em;font-weight:800}
+h1 em{font-style:normal;color:var(--acc)}
+header p{font-size:14px;line-height:1.6;color:#4a4a4f;max-width:46ch}
+header p b{color:var(--ink)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(243,241,236,.9);backdrop-filter:blur(8px);display:flex;gap:6px;flex-wrap:wrap;padding:14px 4vw;border-bottom:1px solid var(--line);align-items:center}
+.bar span.k{font-size:11px;letter-spacing:.14em;color:var(--mut);margin-right:10px}
+.chip{font:600 12px/1 inherit;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:transparent;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip small{opacity:.5;margin-left:4px}
+main{display:grid;grid-template-columns:repeat(12,1fr);gap:3.2vw 1.6vw;padding:4vh 4vw 12vh}
+.tile{cursor:pointer;grid-column:span 4}
+.tile:nth-child(7n+1){grid-column:span 6}
+.tile:nth-child(7n+4){grid-column:span 5}
+.tile:nth-child(7n+5){grid-column:span 3}
+.tile:nth-child(7n+6){grid-column:span 4}
+.tile .stage{border-radius:4px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 36px -18px rgba(20,20,30,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.tile:hover .stage{transform:translateY(-4px);box-shadow:0 26px 44px -18px rgba(20,20,30,.45)}
+.tile .stage>*{pointer-events:none}
+.meta{display:flex;gap:10px;align-items:baseline;padding-top:10px;border-top:1px solid var(--ink);margin-top:12px}
+.meta .n{font:700 11px/1 ui-monospace,Consolas,monospace;color:var(--acc)}
+.meta .t{font-weight:700;font-size:14px;letter-spacing:-.01em}
+.meta .c{margin-left:auto;font-size:11px;color:var(--mut)}
+.sw{display:flex;gap:3px;margin-left:8px}.sw i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.ph{display:grid;place-items:center;color:#888;font-size:12px}
+/* detail */
+#detail{position:fixed;inset:0;background:#0b0b0c;z-index:20;display:none;flex-direction:column;color:#eee}
+#detail.open{display:flex}
+#dstage-wrap{flex:1;display:grid;place-items:center;min-height:0;padding:2vmin}
+#dstage{width:min(100%,calc((100vh - 220px)*20/9));box-shadow:0 30px 80px rgba(0,0,0,.6);border-radius:10px}
+.dbar{display:grid;grid-template-columns:minmax(220px,1.1fr) 3fr;gap:2vw;padding:14px 3vw 18px;border-top:1px solid #26262a;background:#111113;font-size:12px;align-items:center}
+.dbar h2{font-size:18px;letter-spacing:-.02em;margin-bottom:4px}
+.dbar .sub{color:#8a8a90;line-height:1.5;font-size:11.5px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.ctl label{display:flex;flex-direction:column;gap:5px;color:#9a9aa0;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.ctl input[type=range]{width:130px;accent-color:var(--acc)}
+.tog{border:1px solid #3a3a40;background:transparent;color:#eee;padding:8px 12px;border-radius:99px;cursor:pointer;font-size:12px}
+.tog.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.x{position:absolute;top:14px;right:16px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid #444;background:rgba(0,0,0,.4);color:#fff;font-size:18px;cursor:pointer}
+.nav{position:absolute;top:50%;width:44px;height:64px;border:0;background:rgba(255,255,255,.06);color:#fff;font-size:22px;cursor:pointer;z-index:3}
+.nav.l{left:8px;border-radius:0 10px 10px 0}.nav.r{right:8px;border-radius:10px 0 0 10px}
+.toast{position:fixed;left:50%;bottom:150px;transform:translate(-50%,20px);background:#fff;color:#111;padding:8px 14px;border-radius:99px;font-size:12px;opacity:0;transition:.3s;z-index:40;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){header{grid-template-columns:1fr}.tile,.tile:nth-child(n){grid-column:span 12}.dbar{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>57 Clock<br>Faces<em>.</em></h1>
+  <p><b>VoltDock 表盘设计原型</b> — 汲取 ScreenBench Studio 57 套 UI 风格的配色、材质与版式，转译为横屏充电副屏表盘。所有表盘随<b>电量 / 充电 / 功率 / 温度 / 环境光 / 音乐 / 时段</b>实时变化，并支持点击交互。点开任意表盘进入全屏调试。</p>
+</header>
+<div class="bar" id="bar"><span class="k">FILTER</span></div>
+<main id="grid"></main>
+
+<div id="detail">
+  <button class="x" id="dx">✕</button>
+  <button class="nav l" id="dprev">‹</button><button class="nav r" id="dnext">›</button>
+  <div id="dstage-wrap"><div class="stage" id="dstage"></div></div>
+  <div class="dbar">
+    <div><h2 id="dt"></h2><div class="sub" id="ds"></div></div>
+    <div class="ctl" id="ctl"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="styles.js"></script>
+<script src="runtime.js"></script>
+<script src="faces/batch-1.js"></script><script src="faces/batch-2.js"></script><script src="faces/batch-3.js"></script><script src="faces/batch-4.js"></script>
+<script src="faces/batch-5.js"></script><script src="faces/batch-6.js"></script><script src="faces/batch-7.js"></script><script src="faces/batch-8.js"></script>
+<script>
+(function(){
+  const $=(s)=>document.querySelector(s), S=window.STYLES, D=VD.device;
+  VD.toast=(m)=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1400)};
+  // real battery if available (otherwise simulated sliders)
+  const catMap={mobile:'移动 APP',watch:'手表',fold:'折叠屏',web:'动效官网',dashboard:'SaaS'};
+  let filter='all';
+  const cats=['all',...new Set(S.map(s=>s.category))];
+  const bar=$('#bar');
+  cats.forEach(c=>{const n=c==='all'?S.length:S.filter(s=>s.category===c).length;const b=document.createElement('button');b.className='chip'+(c===filter?' on':'');b.innerHTML=(c==='all'?'全部':c)+'<small>'+n+'</small>';b.onclick=()=>{filter=c;[...bar.querySelectorAll('.chip')].forEach(x=>x.classList.toggle('on',x===b));render()};bar.append(b)});
+
+  const grid=$('#grid'); let handles=[]; const io=new IntersectionObserver(es=>es.forEach(e=>{const h=e.target._h; if(h) h.setActive(e.isIntersecting)}),{rootMargin:'100px'});
+  function render(){
+    handles.forEach(h=>h.destroy()); handles=[]; grid.innerHTML='';
+    S.filter(s=>filter==='all'||s.category===filter).forEach(s=>{
+      const f=VD.byId[s.id]; const t=document.createElement('div'); t.className='tile';
+      const st=document.createElement('div'); st.className='stage';
+      t.append(st);
+      const m=document.createElement('div'); m.className='meta';
+      m.innerHTML='<span class="n">'+String(s.n).padStart(2,'0')+'</span><span class="t">'+(f?f.name:s.name)+'</span><span class="sw">'+(s.swatches||[]).map(c=>'<i style="background:'+c+'"></i>').join('')+'</span><span class="c">'+(catMap[s.platform]||'')+' · '+s.category+'</span>';
+      t.append(m); grid.append(t);
+      if(f){ try{ const h=VD.mount(f,st,{fps:12,active:false}); st._h=h; handles.push(h); io.observe(st);}catch(e){console.error(s.id,e);st.innerHTML='<div class="ph" style="height:100%">'+e.message+'</div>'} }
+      else {st.innerHTML='<div class="ph" style="height:100%;background:'+s.swatches[0]+'">pending · '+s.id+'</div>'}
+      t.onclick=()=>openDetail(s.n-1);
+    });
+  }
+  // detail
+  let cur=0, dh=null;
+  function openDetail(i){
+    cur=(i+S.length)%S.length; const s=S[cur], f=VD.byId[s.id];
+    if(dh){dh.destroy();dh=null}
+    $('#dt').textContent=String(s.n).padStart(2,'0')+'  '+(f?f.name:s.name);
+    $('#ds').innerHTML=(s.scene||'')+'<br><span style="opacity:.8">'+(s.brief||'')+'</span>';
+    $('#detail').classList.add('open'); document.body.style.overflow='hidden';
+    if(f) dh=VD.mount(f,$('#dstage'),{interactive:true});
+    location.hash='f'+s.n;
+  }
+  function closeDetail(){ if(dh){dh.destroy();dh=null} $('#detail').classList.remove('open'); document.body.style.overflow=''; history.replaceState(null,'',location.pathname) }
+  $('#dx').onclick=closeDetail; $('#dprev').onclick=()=>openDetail(cur-1); $('#dnext').onclick=()=>openDetail(cur+1);
+  addEventListener('keydown',e=>{if(!$('#detail').classList.contains('open'))return; if(e.key==='Escape')closeDetail(); if(e.key==='ArrowLeft')openDetail(cur-1); if(e.key==='ArrowRight')openDetail(cur+1)});
+  let sx=null; const w=$('#dstage-wrap'); w.addEventListener('pointerdown',e=>sx=e.clientX); w.addEventListener('pointerup',e=>{if(sx!=null&&Math.abs(e.clientX-sx)>90){openDetail(cur+(e.clientX<sx?1:-1))} sx=null});
+
+  // control panel
+  const ctl=$('#ctl');
+  function range(label,min,max,step,get,set,fmt){const l=document.createElement('label');const v=document.createElement('span');const i=document.createElement('input');i.type='range';i.min=min;i.max=max;i.step=step;i.value=get();const up=()=>v.textContent=label+' '+fmt(+i.value);i.oninput=()=>{set(+i.value);up()};up();l.append(v,i);ctl.append(l);return i}
+  function toggle(label,get,set){const b=document.createElement('button');b.className='tog'+(get()?' on':'');b.textContent=label;b.onclick=()=>{set(!get());b.classList.toggle('on',get())};ctl.append(b);return b}
+  const wattI=range('功率',0,65,.5,()=>D.watts,v=>D.watts=v,v=>v.toFixed(1)+' W');
+  range('电量',0,100,1,()=>D.battery*100,v=>{D.battery=v/100},v=>v+' %');
+  range('电池温度',20,50,.5,()=>D.temp,v=>D.temp=v,v=>v.toFixed(1)+' °C');
+  range('环境光',0,100,1,()=>D.light*100,v=>D.light=v/100,v=>v<20?v+' 夜间':v+' lux%');
+  range('时间偏移',0,1439,1,()=>0,v=>{D.offsetMs=v*60000-(Date.now()-new Date().setHours(0,0,0,0))},v=>String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0')+' 起');
+  range('倾斜',-100,100,1,()=>D.tilt*100,v=>D.tilt=v/100,v=>(v/100).toFixed(2));
+  toggle('充电中',()=>D.charging,v=>D.charging=v);
+  toggle('音乐播放',()=>D.music,v=>D.music=v);
+  const rst=document.createElement('button');rst.className='tog';rst.textContent='实时时间';rst.onclick=()=>{D.offsetMs=0;toast('已回到实时')};ctl.append(rst);
+  const toast=VD.toast;
+  // real battery
+  if(navigator.getBattery){const rb=document.createElement('button');rb.className='tog';rb.textContent='读取本机电量';rb.onclick=()=>navigator.getBattery().then(b=>{D.battery=b.level;D.charging=b.charging;toast('已同步本机电量 '+Math.round(b.level*100)+'%')});ctl.append(rb)}
+  render();
+  const m=location.hash.match(/^#f(\d+)/); if(m) openDetail(+m[1]-1);
+})();
+</script>
+</body>
+</html>

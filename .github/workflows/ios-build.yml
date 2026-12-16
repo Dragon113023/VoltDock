@@ -1,0 +1,90 @@
+name: Build iOS IPA (Unsigned)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios-build.yml"
+  pull_request:
+    paths:
+      - "ios/**"
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build-ios:
+    name: Build VoltDock iOS (.ipa)
+    runs-on: macos-15
+
+    env:
+      PROJECT_DIR: "ios"
+      SCHEME_NAME: "VoltDock"
+      PROJECT_NAME: "VoltDock"
+      IPA_NAME: "VoltDock-iOS-unsigned.ipa"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Install XcodeGen
+        run: |
+          brew install xcodegen
+          xcodegen --version
+
+      - name: Generate Xcode project
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          xcodegen generate --spec project.yml
+
+      - name: Archive unsigned Release build (iphoneos)
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          set -o pipefail
+          mkdir -p build/DerivedData build/Archive
+          xcodebuild archive \
+            -project "${{ env.PROJECT_NAME }}.xcodeproj" \
+            -scheme "${{ env.SCHEME_NAME }}" \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/DerivedData \
+            -archivePath "build/Archive/${{ env.PROJECT_NAME }}.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_ENTITLEMENTS=""
+
+      - name: Package unsigned .ipa
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          mkdir -p build/Payload
+          cp -R "build/Archive/${{ env.PROJECT_NAME }}.xcarchive/Products/Applications/${{ env.SCHEME_NAME }}.app" build/Payload/
+          cd build
+          zip -qry "${{ env.IPA_NAME }}" Payload
+          ls -lh "${{ env.IPA_NAME }}"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoltDock-iOS-unsigned-ipa
+          path: ${{ env.PROJECT_DIR }}/build/${{ env.IPA_NAME }}
+          retention-days: 30
+
+      - name: Attach IPA to GitHub Release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" \
+            "${{ env.PROJECT_DIR }}/build/${{ env.IPA_NAME }}" --clobber

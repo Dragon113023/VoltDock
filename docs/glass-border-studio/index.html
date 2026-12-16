@@ -1,0 +1,1570 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VoltDock · 液态玻璃边框调参台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #08090D;
+  --panel: #101219;
+  --panel-2: #161923;
+  --border: rgba(255,255,255,0.08);
+  --border-hi: rgba(255,255,255,0.18);
+  --ink: #F4F5F8;
+  --muted: rgba(244,245,248,0.58);
+  --dim: rgba(244,245,248,0.34);
+  --iris: #8052FF;
+  --amber: #FFB829;
+  --font: "Inter", "SF Pro Display", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+.layout {
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: 20px 26px 32px;
+  display: grid;
+  grid-template-columns: 440px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+/* Left Phone Stage */
+.phone-col {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.stage-toolbar {
+  width: 393px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.bg-pills {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--panel);
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+.bg-pill {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font: 500 11.5px/1 var(--font);
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .18s;
+}
+.bg-pill.on { background: rgba(255,255,255,0.13); color: #fff; }
+
+.compare-btn {
+  appearance: none;
+  background: rgba(255,184,41,0.12);
+  border: 1px solid rgba(255,184,41,0.32);
+  color: #FFD27A;
+  border-radius: 999px;
+  padding: 7px 13px;
+  font: 600 11.5px/1 var(--font);
+  cursor: pointer;
+  user-select: none;
+  transition: all .15s;
+}
+.compare-btn:active, .compare-btn.holding {
+  background: #FFB829;
+  color: #111;
+  border-color: #FFB829;
+  transform: scale(0.97);
+}
+
+/* Realistic Portrait Android Phone Shell (393x852 logical) */
+.phone-frame {
+  position: relative;
+  width: 393px;
+  height: 820px;
+  border-radius: 46px;
+  padding: 10px;
+  background: linear-gradient(145deg, #2C2F3A 0%, #14161D 50%, #242731 100%);
+  box-shadow:
+    0 34px 90px -22px rgba(0,0,0,0.88),
+    0 0 0 1px rgba(255,255,255,0.12),
+    inset 0 1px 1px rgba(255,255,255,0.22);
+}
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 37px;
+  overflow: hidden;
+  background: #07080C;
+  user-select: none;
+}
+#glCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* DOM Content Overlay (exact VoltDock Home layout, zero CSS borders so WebGL2 glass controls 100% of optics!) */
+.phone-ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #fff;
+}
+
+/* Status Bar */
+.status-bar {
+  position: absolute;
+  top: 10px;
+  left: 24px;
+  right: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.status-icons { display: flex; align-items: center; gap: 6px; opacity: 0.92; }
+
+/* Home Top Bar */
+.home-topbar {
+  position: absolute;
+  top: 42px;
+  left: 20px;
+  right: 20px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand-row { display: flex; align-items: center; gap: 11px; }
+.brand-icon {
+  width: 40px; height: 40px; border-radius: 13px;
+  background: #F6F7FA; color: #111;
+  display: grid; place-items: center;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+}
+.brand-name { font-size: 24px; font-weight: 700; letter-spacing: -0.03em; text-shadow: 0 2px 10px rgba(0,0,0,0.4); }
+.axia-pill {
+  height: 40px; width: 96px; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(226,230,242,0.90));
+  box-shadow: 0 4px 16px rgba(0,0,0,0.35), inset 0 1px 1px #fff, 0 0 0 1.5px rgba(255,255,255,0.75);
+  display: flex; align-items: center; justify-content: space-evenly;
+  color: #1A2136;
+  position: relative;
+}
+.axia-pill .sep { width: 1px; height: 18px; background: rgba(20,24,40,0.14); }
+.axia-dot {
+  position: absolute; top: 8px; right: 16px;
+  width: 7px; height: 7px; border-radius: 50%; background: #FF3B30;
+}
+
+/* Metric Row: Battery Liquid Card (left) + Next Alarm Glass Card (right) */
+.battery-card {
+  position: absolute;
+  left: 20px; top: 100px; width: 161px; height: 128px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #D5F5FE 0%, #82DEF9 24%, #1DC2F3 62%, #08B0EB 100%);
+  box-shadow: 0 12px 26px rgba(0,0,0,0.34), inset 0 1.5px 2px rgba(255,255,255,0.85), inset 0 0 12px rgba(255,255,255,0.35);
+  padding: 15px 15px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  color: #091822;
+}
+.battery-card .foam {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 76% 18%, rgba(255,255,255,0.88) 0 14px, transparent 15px),
+    radial-gradient(circle at 82% 28%, rgba(255,255,255,0.75) 0 9px, transparent 10px),
+    radial-gradient(circle at 28% 92%, rgba(255,255,255,0.82) 0 18px, transparent 19px),
+    radial-gradient(circle at 64% 72%, rgba(255,255,255,0.55) 0 3px, transparent 4px),
+    radial-gradient(circle at 46% 52%, rgba(255,255,255,0.45) 0 2.5px, transparent 3.5px);
+}
+.bat-top { position: relative; font-size: 11.5px; font-weight: 600; color: #153140; display: flex; align-items: center; gap: 4px; }
+.bat-val { position: relative; font-size: 30px; font-weight: 700; letter-spacing: -0.04em; color: #090909; font-variant-numeric: tabular-nums; }
+.bat-sub { position: relative; font-size: 11.5px; font-weight: 500; color: #0B2533; }
+
+.alarm-card-content {
+  position: absolute;
+  left: 192px; top: 100px; width: 161px; height: 128px;
+  padding: 15px 16px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.alarm-top { font-size: 11.5px; font-weight: 500; color: rgba(255,255,255,0.78); display: flex; align-items: center; gap: 5px; }
+.alarm-val { font-size: 26px; font-weight: 600; letter-spacing: 0.04em; color: rgba(255,255,255,0.72); }
+.alarm-sub { font-size: 11.5px; font-weight: 500; color: rgba(255,255,255,0.82); display: flex; align-items: center; gap: 6px; }
+.alarm-bar { width: 3px; height: 12px; border-radius: 99px; background: #FF6B3D; }
+
+/* Active Clock Theme Glass Card Content */
+.theme-card-content {
+  position: absolute;
+  left: 20px; top: 242px; width: 333px; height: 262px;
+  padding: 16px 16px 15px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.tc-head { display: flex; align-items: center; justify-content: space-between; }
+.tc-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: #FFB829; }
+.tc-name { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin-top: 2px; }
+.tc-btn {
+  background: #8052FF; color: #fff;
+  font-size: 12px; font-weight: 600;
+  padding: 9px 14px; border-radius: 999px;
+  box-shadow: 0 0 0 1.5px rgba(255,255,255,0.52), 0 6px 16px rgba(128,82,255,0.4);
+}
+.mini-phone {
+  position: relative;
+  width: 100%; height: 176px;
+  border-radius: 20px;
+  background: #030305;
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.14), 0 10px 22px rgba(0,0,0,0.45);
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 22px;
+}
+.live-badge {
+  position: absolute; top: 10px; right: 12px;
+  background: linear-gradient(90deg, #FF6422, #FF441A);
+  color: #fff; font-size: 10px; font-weight: 700;
+  padding: 3px 9px; border-radius: 999px;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.35);
+}
+.mini-clock-right { text-align: left; width: 96px; }
+.mini-clock-right .wk { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; color: #FF7842; }
+.mini-clock-right .dy { font-size: 34px; font-weight: 700; line-height: 1.05; letter-spacing: -0.04em; margin: 2px 0 4px; }
+.mini-clock-right .dt { font-size: 10px; color: rgba(255,255,255,0.65); }
+.mini-clock-right .bt { font-size: 9px; color: rgba(255,255,255,0.45); margin-top: 4px; }
+
+/* Slide to launch interactive overlay */
+.slider-overlay {
+  position: absolute;
+  left: 20px; top: 518px; width: 333px; height: 68px;
+  pointer-events: auto;
+  cursor: grab;
+  display: flex; align-items: center; justify-content: center;
+}
+.slider-overlay:active { cursor: grabbing; }
+.slider-label {
+  font-size: 15px; font-weight: 500; letter-spacing: -0.01em;
+  color: rgba(255,255,255,0.82);
+  pointer-events: none;
+  padding-left: 34px;
+}
+.slider-thumb {
+  position: absolute;
+  left: 4px; top: 4px;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #F1F3F8 78%, #DFE4EF 100%);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.32), inset 0 1px 1px #fff;
+  display: grid; place-items: center;
+  color: #111;
+  pointer-events: none;
+}
+
+/* Bottom Tab Dock Interactive Overlay */
+.tabdock-overlay {
+  position: absolute;
+  left: 20px; bottom: 26px; width: 333px; height: 58px;
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 5px;
+}
+.tab-item {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 13px; font-weight: 500;
+  color: rgba(255,255,255,0.72);
+  cursor: pointer;
+  transition: color .2s;
+  position: relative;
+}
+.tab-item.active { color: #fff; font-weight: 600; }
+.tab-red-dot { width: 5px; height: 5px; border-radius: 50%; background: #FF3B30; }
+
+.compare-banner {
+  position: absolute;
+  top: 46px; left: 50%; transform: translateX(-50%);
+  background: rgba(255,184,41,0.92); color: #111;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+  padding: 4px 12px; border-radius: 999px;
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.compare-banner.show { opacity: 1; }
+
+/* Right Tuning Studio Panel */
+.studio-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.studio-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.studio-header h1 {
+  font-size: 21px; font-weight: 600; letter-spacing: -0.02em;
+}
+.studio-header p {
+  font-size: 12.5px; color: var(--muted); margin-top: 4px;
+}
+
+.card-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px 18px;
+}
+.sec-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--amber);
+  margin-bottom: 11px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.sec-label span.sub {
+  text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--dim);
+}
+
+/* Preset Grid */
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.preset-btn {
+  appearance: none;
+  text-align: left;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all .18s;
+}
+.preset-btn:hover { background: rgba(255,255,255,0.06); border-color: var(--border-hi); }
+.preset-btn.on {
+  background: rgba(128,82,255,0.16);
+  border-color: rgba(128,82,255,0.65);
+}
+.preset-btn b { display: block; font-size: 12.5px; font-weight: 600; }
+.preset-btn small { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+
+/* Scope Bar */
+.scope-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.scope-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  background: rgba(255,255,255,0.03);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.scope-tab {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font: 500 12px/1 var(--font);
+  padding: 8px 13px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all .18s;
+}
+.scope-tab:hover { color: #fff; }
+.scope-tab.on { background: #F4F5F8; color: #0B0C10; font-weight: 600; }
+
+/* Sliders Grid */
+.sliders-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px 22px;
+}
+.s-item { display: flex; flex-direction: column; gap: 5px; }
+.s-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+  font-size: 12px;
+}
+.s-head label { color: rgba(244,245,248,0.86); font-weight: 500; }
+.s-head label i { font-style: normal; font-size: 10.5px; color: var(--dim); margin-left: 5px; }
+.s-head output {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11.5px; color: #CFC3FF; font-weight: 600;
+}
+.s-item input[type=range] {
+  width: 100%;
+  accent-color: var(--iris);
+  height: 4px;
+  cursor: pointer;
+}
+
+/* Export Footer */
+.export-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.btn-primary {
+  appearance: none;
+  background: var(--iris);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 11px 20px;
+  font: 600 13px/1 var(--font);
+  cursor: pointer;
+  transition: transform .15s, opacity .15s;
+}
+.btn-primary:hover { opacity: 0.92; }
+.btn-primary:active { transform: scale(0.97); }
+.btn-ghost {
+  appearance: none;
+  background: rgba(255,255,255,0.05);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 10px 16px;
+  font: 500 12.5px/1 var(--font);
+  cursor: pointer;
+}
+.btn-ghost:hover { border-color: var(--border-hi); background: rgba(255,255,255,0.09); }
+
+#jsonOut {
+  width: 100%;
+  margin-top: 12px;
+  background: #0A0B10;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: #C4D0E8;
+  font: 11.5px/1.5 ui-monospace, Consolas, monospace;
+  padding: 12px;
+  resize: vertical;
+  min-height: 92px;
+  display: none;
+}
+#jsonOut.show { display: block; }
+
+.toast {
+  position: fixed;
+  left: 50%; bottom: 26px;
+  transform: translate(-50%, 14px);
+  background: #1B1E2A;
+  border: 1px solid rgba(128,82,255,0.55);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 12.5px; font-weight: 500;
+  opacity: 0; pointer-events: none;
+  transition: all .24s;
+  z-index: 99;
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 1020px) {
+  .layout { grid-template-columns: 1fr; }
+  .phone-col { position: static; }
+  .preset-grid { grid-template-columns: repeat(2, 1fr); }
+  .sliders-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <!-- LEFT: 1:1 LIVE VOLTDOCK HOME PHONE MOCKUP (WEBGL2) -->
+  <div class="phone-col">
+    <div class="stage-toolbar">
+      <div class="bg-pills" id="bgSwitch">
+        <button class="bg-pill on" data-bg="nebula" type="button">猎户座星云</button>
+        <button class="bg-pill" data-bg="midnight" type="button">暗紫微光</button>
+        <button class="bg-pill" data-bg="oled" type="button">纯黑背景</button>
+      </div>
+      <button class="compare-btn" id="btnCompare" type="button">按住对比原版</button>
+    </div>
+
+    <div class="phone-frame">
+      <div class="phone-screen" id="phoneScreen">
+        <canvas id="glCanvas"></canvas>
+
+        <div class="phone-ui">
+          <div class="status-bar">
+            <span id="statusTime">22:10</span>
+            <div class="status-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.4" height="4" rx="0.8"/><rect x="4" y="4.8" width="2.4" height="6.2" rx="0.8"/><rect x="8" y="2.4" width="2.4" height="8.6" rx="0.8"/><rect x="12" y="0" width="2.4" height="11" rx="0.8"/></svg>
+              <svg width="14" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.2C5.2 0.8 10.8 0.8 14.5 4.2"/><path d="M4.2 7.2C6.4 5.2 9.6 5.2 11.8 7.2"/><circle cx="8" cy="10.2" r="1.2" fill="currentColor" stroke="none"/></svg>
+              <svg width="22" height="11" viewBox="0 0 24 12" fill="none"><rect x="0.8" y="1" width="19.5" height="10" rx="2.6" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.7" width="16" height="6.6" rx="1.4" fill="currentColor"/><rect x="21.4" y="4" width="1.8" height="4" rx="0.8" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <div class="home-topbar">
+            <div class="brand-row">
+              <div class="brand-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="3" width="8" height="18" rx="2.5" fill="#111"/>
+                  <rect x="5" y="6" width="4" height="7" rx="1" fill="#fff"/>
+                  <rect x="13" y="4" width="8" height="7" rx="2" fill="#82DEF9"/>
+                  <rect x="13" y="13" width="8" height="3" rx="1" fill="#111"/>
+                  <rect x="13" y="18" width="6" height="2" rx="1" fill="#FF5A26"/>
+                </svg>
+              </div>
+              <div class="brand-name">VoltDock</div>
+            </div>
+            <div class="axia-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2.5c-2.6 1.2-5 3.6-6.2 6.2L4 9.5 2 13l4.2 1.2c.6.8 1.4 1.6 2.2 2.2L9.6 20.6l3.5-2 .8-3.3c2.6-1.2 5-3.6 6.2-6.2.7-1.6 1.1-3.3 1.2-5-1.7.1-3.4.5-5 1.2z"/></svg>
+              <span class="sep"></span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z"/></svg>
+              <span class="axia-dot"></span>
+            </div>
+          </div>
+
+          <!-- Left Ocean Wave Battery Card (preserved) -->
+          <div class="battery-card">
+            <div class="foam"></div>
+            <div class="bat-top">⚡ Battery &amp; Power</div>
+            <div class="bat-val">100%</div>
+            <div class="bat-sub">On battery</div>
+          </div>
+
+          <!-- Right Next Alarm Glass Card Content -->
+          <div class="alarm-card-content">
+            <div class="alarm-top">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M5 3L2 6m20 0l-3-3"/></svg>
+              Next Alarm
+            </div>
+            <div class="alarm-val">--:--</div>
+            <div class="alarm-sub"><span class="alarm-bar"></span>Setup 2/4</div>
+          </div>
+
+          <!-- Active Clock Theme Glass Card Content -->
+          <div class="theme-card-content">
+            <div class="tc-head">
+              <div>
+                <div class="tc-kicker">ACTIVE CLOCK THEME</div>
+                <div class="tc-name">Chrono Analog</div>
+              </div>
+              <div class="tc-btn">All Themes ›</div>
+            </div>
+            <div class="mini-phone">
+              <div class="live-badge">Live</div>
+              <canvas id="miniClock" width="160" height="160" style="width:136px;height:136px"></canvas>
+              <div class="mini-clock-right">
+                <div class="wk">MONDAY</div>
+                <div class="dy">14</div>
+                <div class="dt">Dec 14</div>
+                <div class="bt">Battery · 100%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Slide to Launch -->
+          <div class="slider-overlay" id="sliderHit">
+            <div class="slider-thumb" id="sliderThumb">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+            <span class="slider-label" id="sliderLabel">Slide to launch</span>
+          </div>
+
+          <!-- Interactive Bottom Tab Dock -->
+          <div class="tabdock-overlay" id="tabDockHit">
+            <div class="tab-item active" data-tab="0">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+              Home
+            </div>
+            <div class="tab-item" data-tab="1">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.4 0-1.1.9-2 2-2h2.3c3.1 0 5.7-2.5 5.7-5.6C23 5.5 18 3 12 3z"/></svg>
+              Themes
+            </div>
+            <div class="tab-item" data-tab="2">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
+              Settings
+              <span class="tab-red-dot"></span>
+            </div>
+          </div>
+
+          <div class="compare-banner" id="compareBanner">原版 APP 边框效果</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: INTERACTIVE PARAMETER STUDIO -->
+  <div class="studio-col">
+    <div class="studio-header">
+      <div>
+        <h1>液态玻璃边框 &amp; 材质调参台</h1>
+        <p>实时 WebGL2 渲染（与安卓 AGSL 1:1 映射）。可直接拖动左图滑动条与点击 Tab 栏预览效果，调满意后点击底部「复制参数」发给我即可原样写入 APP。</p>
+      </div>
+    </div>
+
+    <!-- Curated Presets -->
+    <div class="card-box">
+      <div class="sec-label">
+        <span>一键预设方案</span>
+        <span class="sub">先选一个接近的风格，再下方精调细节</span>
+      </div>
+      <div class="preset-grid" id="presetGrid"></div>
+    </div>
+
+    <!-- Component Scope Selector -->
+    <div class="card-box">
+      <div class="scope-bar">
+        <div class="sec-label" style="margin:0"><span>当前调节目标</span></div>
+        <div class="scope-tabs" id="scopeTabs">
+          <button class="scope-tab on" data-scope="all" type="button">全局同步（全部组件）</button>
+          <button class="scope-tab" data-scope="card" type="button">卡片 Card</button>
+          <button class="scope-tab" data-scope="slider" type="button">滑动条 Slider</button>
+          <button class="scope-tab" data-scope="tabDock" type="button">Tab 底栏</button>
+          <button class="scope-tab" data-scope="tabPill" type="button">Tab 选中胶囊</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group A: Specular Border & Rim -->
+    <div class="card-box">
+      <div class="sec-label">
+        <span>01 · 边框高光结构（最影响高级感）</span>
+        <span class="sub">把「基础环绕亮度」和「外缘暗线」调低即可消除铁丝框感</span>
+      </div>
+      <div class="sliders-grid" id="groupBorder"></div>
+    </div>
+
+    <!-- Group B: Bevel, Refraction & Fresnel -->
+    <div class="card-box">
+      <div class="sec-label">
+        <span>02 · 玻璃倒角、菲涅尔内光与折射厚度</span>
+        <span class="sub">决定边缘像不像真实厚琉璃</span>
+      </div>
+      <div class="sliders-grid" id="groupOptics"></div>
+    </div>
+
+    <!-- Group C: Frost, Veil & Elevation -->
+    <div class="card-box">
+      <div class="sec-label">
+        <span>03 · 毛玻璃模糊、底色通透度与悬浮投影</span>
+        <span class="sub">控制文字清晰度与立体层次</span>
+      </div>
+      <div class="sliders-grid" id="groupSurface"></div>
+    </div>
+
+    <!-- Export & Actions -->
+    <div class="card-box">
+      <div class="export-row">
+        <button class="btn-primary" id="btnCopy" type="button">一键复制参数发给 AI</button>
+        <button class="btn-ghost" id="btnToggleJson" type="button">查看参数 JSON</button>
+        <button class="btn-ghost" id="btnReset" type="button">恢复当前 APP 原版</button>
+      </div>
+      <textarea id="jsonOut" readonly></textarea>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="nebula-data.js"></script>
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  // ---- Exact Parameter Schema (1:1 mappable to Android AGSL shaders) ----
+  const SLIDERS = {
+    border: [
+      { k: 'rimWidth',      label: '高光边宽',       en: 'dp',    min: 0.4, max: 3.2, step: 0.05, fmt: (v) => v.toFixed(2) + 'dp' },
+      { k: 'rimSoftness',   label: '高光柔化羽化',   en: 'soft',  min: 0.5, max: 3.6, step: 0.05, fmt: (v) => v.toFixed(2) + 'x' },
+      { k: 'rimBaseAlpha',  label: '基础环绕亮度',   en: 'base',  min: 0.0, max: 0.50, step: 0.01, fmt: (v) => Math.round(v * 100) + '%' },
+      { k: 'rimSpecular',   label: '对角主高光强度', en: 'spec',  min: 0.0, max: 1.00, step: 0.01, fmt: (v) => Math.round(v * 100) + '%' },
+      { k: 'lightAngle',    label: '主光源角度',     en: 'deg',   min: 0,   max: 360,  step: 1,    fmt: (v) => Math.round(v) + '°' },
+      { k: 'twinDiagonal',  label: '对角对称反光',   en: 'twin',  min: 0.0, max: 1.00, step: 0.01, fmt: (v) => Math.round(v * 100) + '%' },
+      { k: 'specularFocus', label: '高光收束锐度',   en: 'focus', min: 1.0, max: 7.0,  step: 0.1,  fmt: (v) => v.toFixed(1) },
+      { k: 'rimChroma',     label: '冷暖色散边色',   en: 'tint',  min: 0.0, max: 1.00, step: 0.01, fmt: (v) => Math.round(v * 100) + '%' },
+      { k: 'outerDarkEdge', label: '外缘暗线描边',   en: 'dark',  min: 0.0, max: 0.35, step: 0.01, fmt: (v) => Math.round(v * 100) + '%' },
+      { k: 'rimInset',      label: '高光内缩偏移',   en: 'inset', min: 0.0, max: 2.5,  step: 0.05, fmt: (v) => v.toFixed(2) + 'dp' },
+    ],
+    optics: [
+      { k: 'bevelWidth',      label: '倒角折射宽度',   en: 'dp',    min: 4,   max: 36,   step: 1,    fmt: (v) => Math.round(v) + 'dp' },
+      { k: 'refractStrength', label: '边缘折射弯曲',   en: 'bend',  min: 0.0, max: 2.0,  step: 0.05, fmt: (v) => v.toFixed(2) + 'x' },
+      { k: 'chromaSplit',     label: '边缘 RGB 色散',  en: 'split', min: 0.0, max: 0.25, step: 0.005, fmt: (v) => Math.round(v * 1000) / 10 + '%' },
+      { k: 'fresnelGlow',     label: '内壁菲涅尔柔光', en: 'fres',  min: 0.0, max: 0.45, step: 0.01, fmt: (v) => Math.round(v * 100) + '%' },
+      { k: 'fresnelPower',    label: '菲涅尔收束度',   en: 'pow',   min: 1.4, max: 6.5,  step: 0.1,  fmt: (v) => v.toFixed(1) },
+      { k: 'topSheen',        label: '顶部内反射漫光', en: 'top',   min: 0.0, max: 0.26, step: 0.005, fmt: (v) => Math.round(v * 100) + '%' },
+      { k: 'innerBounce',     label: '右下导光回弹',   en: 'pipe',  min: 0.0, max: 0.30, step: 0.005, fmt: (v) => Math.round(v * 100) + '%' },
+      { k: 'innerShadow',     label: '边缘立体内暗角', en: 'depth', min: 0.0, max: 0.30, step: 0.01, fmt: (v) => Math.round(v * 100) + '%' },
+    ],
+    surface: [
+      { k: 'blurPx',      label: '毛玻璃模糊度',   en: 'blur',  min: 0.0, max: 18.0, step: 0.2,  fmt: (v) => v.toFixed(1) + 'px' },
+      { k: 'veilAlpha',   label: '暗色遮罩浓度',   en: 'veil',  min: 0.0, max: 0.65, step: 0.01, fmt: (v) => Math.round(v * 100) + '%' },
+      { k: 'whiteLift',   label: '白霜微透提亮',   en: 'frost', min: 0.0, max: 0.35, step: 0.01, fmt: (v) => Math.round(v * 100) + '%' },
+      { k: 'saturation',  label: '背景鲜艳增强',   en: 'sat',   min: 0.8, max: 1.85, step: 0.02, fmt: (v) => v.toFixed(2) + 'x' },
+      { k: 'shadowAlpha', label: '底部悬浮投影',   en: 'shad',  min: 0.0, max: 0.60, step: 0.01, fmt: (v) => Math.round(v * 100) + '%' },
+      { k: 'cardRadius',  label: '卡片圆角半径',   en: 'r',     min: 16,  max: 38,   step: 1,    fmt: (v) => Math.round(v) + 'dp' },
+    ],
+  };
+
+  // Current App baseline (faithful to LiquidGlassCardSurface.kt & LiquidGlassTabsDock.kt)
+  function makeCurrentAppState() {
+    const base = {
+      rimWidth: 1.05, rimSoftness: 1.45, rimBaseAlpha: 0.28, rimSpecular: 0.48,
+      lightAngle: 315, twinDiagonal: 0.78, specularFocus: 1.5, rimChroma: 0.26,
+      outerDarkEdge: 0.16, rimInset: 0.95,
+      bevelWidth: 22, refractStrength: 1.0, chromaSplit: 0.095,
+      fresnelGlow: 0.14, fresnelPower: 3.6, topSheen: 0.075, innerBounce: 0.06, innerShadow: 0.0,
+      blurPx: 3.3, veilAlpha: 0.28, whiteLift: 0.0, saturation: 1.40, shadowAlpha: 0.26, cardRadius: 28,
+    };
+    return {
+      card: { ...base },
+      slider: { ...base, rimWidth: 1.0, rimBaseAlpha: 0.28, rimSpecular: 0.44, bevelWidth: 15, refractStrength: 0.72, fresnelGlow: 0.10, veilAlpha: 0.30 },
+      tabDock: { ...base, rimWidth: 1.0, rimBaseAlpha: 0.28, rimSpecular: 0.44, bevelWidth: 15, refractStrength: 0.72, fresnelGlow: 0.10, veilAlpha: 0.34 },
+      tabPill: { ...base, rimWidth: 1.05, rimBaseAlpha: 0.26, rimSpecular: 0.18, twinDiagonal: 0.4, bevelWidth: 12, refractStrength: 0.35, fresnelGlow: 0.06, veilAlpha: 0.06, whiteLift: 0.16, shadowAlpha: 0.14 },
+    };
+  }
+
+  const PRESETS = [
+    {
+      id: 'ios26',
+      name: 'iOS 26 液态琉璃',
+      desc: '零铁丝框感！双对角钻石锐光 + 暗侧隐入背景 + 丝滑宽菲涅尔倒角',
+      build() {
+        const c = {
+          rimWidth: 1.15, rimSoftness: 1.85, rimBaseAlpha: 0.04, rimSpecular: 0.82,
+          lightAngle: 315, twinDiagonal: 0.72, specularFocus: 3.2, rimChroma: 0.35,
+          outerDarkEdge: 0.0, rimInset: 0.65,
+          bevelWidth: 24, refractStrength: 1.15, chromaSplit: 0.12,
+          fresnelGlow: 0.19, fresnelPower: 2.8, topSheen: 0.085, innerBounce: 0.12, innerShadow: 0.08,
+          blurPx: 6.5, veilAlpha: 0.22, whiteLift: 0.03, saturation: 1.48, shadowAlpha: 0.34, cardRadius: 28,
+        };
+        return {
+          card: { ...c },
+          slider: { ...c, bevelWidth: 18, rimSpecular: 0.78, veilAlpha: 0.24, blurPx: 7.5 },
+          tabDock: { ...c, bevelWidth: 18, rimSpecular: 0.76, veilAlpha: 0.30, blurPx: 8.5 },
+          tabPill: { ...c, rimWidth: 1.05, rimBaseAlpha: 0.03, rimSpecular: 0.88, specularFocus: 2.8, bevelWidth: 14, fresnelGlow: 0.22, veilAlpha: 0.04, whiteLift: 0.14, blurPx: 3.0, shadowAlpha: 0.22 },
+        };
+      },
+    },
+    {
+      id: 'silk-hairline',
+      name: '极细星光微边',
+      desc: '0.8dp 极细柔光边，克制顶部迎光，画面干净高级不抢戏',
+      build() {
+        const c = {
+          rimWidth: 0.80, rimSoftness: 1.55, rimBaseAlpha: 0.05, rimSpecular: 0.56,
+          lightAngle: 300, twinDiagonal: 0.42, specularFocus: 2.6, rimChroma: 0.12,
+          outerDarkEdge: 0.0, rimInset: 0.50,
+          bevelWidth: 16, refractStrength: 0.65, chromaSplit: 0.04,
+          fresnelGlow: 0.10, fresnelPower: 3.8, topSheen: 0.055, innerBounce: 0.04, innerShadow: 0.06,
+          blurPx: 9.0, veilAlpha: 0.28, whiteLift: 0.02, saturation: 1.30, shadowAlpha: 0.30, cardRadius: 28,
+        };
+        return {
+          card: { ...c },
+          slider: { ...c, veilAlpha: 0.26, rimSpecular: 0.52 },
+          tabDock: { ...c, veilAlpha: 0.34, blurPx: 11.0 },
+          tabPill: { ...c, rimBaseAlpha: 0.06, rimSpecular: 0.65, veilAlpha: 0.02, whiteLift: 0.15, blurPx: 2.0, shadowAlpha: 0.18 },
+        };
+      },
+    },
+    {
+      id: 'crystal-prism',
+      name: '厚晶棱镜色散',
+      desc: '厚实曲面水晶倒角 + 强折射弯折 + 薰衣草/暖桃虹彩光边',
+      build() {
+        const c = {
+          rimWidth: 1.45, rimSoftness: 2.35, rimBaseAlpha: 0.06, rimSpecular: 0.92,
+          lightAngle: 318, twinDiagonal: 0.85, specularFocus: 2.8, rimChroma: 0.78,
+          outerDarkEdge: 0.0, rimInset: 0.80,
+          bevelWidth: 30, refractStrength: 1.55, chromaSplit: 0.19,
+          fresnelGlow: 0.28, fresnelPower: 2.3, topSheen: 0.11, innerBounce: 0.19, innerShadow: 0.10,
+          blurPx: 4.2, veilAlpha: 0.18, whiteLift: 0.04, saturation: 1.56, shadowAlpha: 0.38, cardRadius: 30,
+        };
+        return {
+          card: { ...c },
+          slider: { ...c, bevelWidth: 22, refractStrength: 1.35 },
+          tabDock: { ...c, bevelWidth: 20, veilAlpha: 0.24 },
+          tabPill: { ...c, rimWidth: 1.25, rimSpecular: 0.96, bevelWidth: 15, veilAlpha: 0.0, whiteLift: 0.16, blurPx: 2.2, shadowAlpha: 0.24 },
+        };
+      },
+    },
+    {
+      id: 'obsidian-soft',
+      name: '丝绒暗影无框',
+      desc: '几乎隐去硬边框，靠柔和深磨砂、内暗角与宽弥散投影撑起高级感',
+      build() {
+        const c = {
+          rimWidth: 0.90, rimSoftness: 2.80, rimBaseAlpha: 0.02, rimSpecular: 0.32,
+          lightAngle: 285, twinDiagonal: 0.25, specularFocus: 2.2, rimChroma: 0.08,
+          outerDarkEdge: 0.0, rimInset: 0.50,
+          bevelWidth: 18, refractStrength: 0.50, chromaSplit: 0.02,
+          fresnelGlow: 0.08, fresnelPower: 3.4, topSheen: 0.05, innerBounce: 0.03, innerShadow: 0.16,
+          blurPx: 12.5, veilAlpha: 0.38, whiteLift: 0.0, saturation: 1.22, shadowAlpha: 0.46, cardRadius: 28,
+        };
+        return {
+          card: { ...c },
+          slider: { ...c, veilAlpha: 0.36 },
+          tabDock: { ...c, veilAlpha: 0.44, blurPx: 14.0 },
+          tabPill: { ...c, rimSpecular: 0.48, veilAlpha: 0.05, whiteLift: 0.13, blurPx: 4.0, shadowAlpha: 0.20 },
+        };
+      },
+    },
+    {
+      id: 'frosted-bright',
+      name: '冰雾高透白霜',
+      desc: '轻盈清透冷白微霜 + 柔和顶部液面光泽 + 明快立体边缘',
+      build() {
+        const c = {
+          rimWidth: 1.20, rimSoftness: 1.95, rimBaseAlpha: 0.10, rimSpecular: 0.76,
+          lightAngle: 310, twinDiagonal: 0.65, specularFocus: 2.4, rimChroma: 0.18,
+          outerDarkEdge: 0.0, rimInset: 0.60,
+          bevelWidth: 22, refractStrength: 1.05, chromaSplit: 0.08,
+          fresnelGlow: 0.22, fresnelPower: 2.6, topSheen: 0.14, innerBounce: 0.11, innerShadow: 0.03,
+          blurPx: 8.0, veilAlpha: 0.12, whiteLift: 0.11, saturation: 1.38, shadowAlpha: 0.30, cardRadius: 28,
+        };
+        return {
+          card: { ...c },
+          slider: { ...c, whiteLift: 0.12, veilAlpha: 0.10 },
+          tabDock: { ...c, veilAlpha: 0.20, whiteLift: 0.08 },
+          tabPill: { ...c, rimSpecular: 0.88, whiteLift: 0.22, veilAlpha: 0.0, blurPx: 2.5, shadowAlpha: 0.22 },
+        };
+      },
+    },
+    {
+      id: 'current',
+      name: '当前 APP 原版',
+      desc: '还原你截图中现有的边框参数（360° 均匀白边 + 16% 外暗线）',
+      build: makeCurrentAppState,
+    },
+  ];
+
+  // Live state: start with iOS 26 液态琉璃 so user immediately sees the transformation!
+  let activePresetId = 'ios26';
+  let activeScope = 'all'; // 'all' | 'card' | 'slider' | 'tabDock' | 'tabPill'
+  let bgMode = 'nebula';   // 'nebula' | 'midnight' | 'oled'
+  let holdingCompare = false;
+  let state = PRESETS[0].build();
+  const originalBaseline = makeCurrentAppState();
+
+  // Interactive phone UI state
+  let activeTab = 0;
+  let tabSpringX = 0;
+  let tabSpringV = 0;
+  let sliderProgress = 0; // 0..1
+
+  // ---- Build Presets & Sliders UI ----
+  const presetGrid = $('#presetGrid');
+  PRESETS.forEach((p) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'preset-btn' + (p.id === activePresetId ? ' on' : '');
+    b.dataset.id = p.id;
+    b.innerHTML = `<b>${p.name}</b><small>${p.desc}</small>`;
+    b.onclick = () => {
+      activePresetId = p.id;
+      state = p.build();
+      syncAllUI();
+      toast('已切换预设：' + p.name);
+    };
+    presetGrid.appendChild(b);
+  });
+
+  const sliderInputs = {};
+  function buildSliderGroup(containerId, items) {
+    const el = $(containerId);
+    items.forEach((s) => {
+      const wrap = document.createElement('div');
+      wrap.className = 's-item';
+      wrap.innerHTML = `
+        <div class="s-head">
+          <label>${s.label}<i>${s.en}</i></label>
+          <output id="out_${s.k}"></output>
+        </div>
+        <input id="in_${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}">
+      `;
+      const inp = wrap.querySelector('input');
+      const out = wrap.querySelector('output');
+      inp.oninput = () => {
+        const val = parseFloat(inp.value);
+        applyParam(s.k, val);
+        out.textContent = s.fmt(val);
+        activePresetId = 'custom';
+        syncPresetHighlight();
+        updateJsonBox();
+      };
+      sliderInputs[s.k] = { inp, out, def: s };
+      el.appendChild(wrap);
+    });
+  }
+  buildSliderGroup('#groupBorder', SLIDERS.border);
+  buildSliderGroup('#groupOptics', SLIDERS.optics);
+  buildSliderGroup('#groupSurface', SLIDERS.surface);
+
+  function getActiveObj() {
+    return activeScope === 'all' ? state.card : state[activeScope];
+  }
+
+  function applyParam(key, val) {
+    if (activeScope === 'all') {
+      // Harmonious global sync while preserving natural pill differences for active tab pill
+      state.card[key] = val;
+      state.slider[key] = val;
+      state.tabDock[key] = key === 'veilAlpha' ? clamp(val + 0.06, 0, 0.72) : val;
+      if (key !== 'cardRadius') {
+        if (key === 'veilAlpha') state.tabPill[key] = clamp(val * 0.22, 0, 0.35);
+        else if (key === 'whiteLift') state.tabPill[key] = clamp(val + 0.11, 0, 0.35);
+        else state.tabPill[key] = val;
+      }
+    } else {
+      state[activeScope][key] = val;
+    }
+  }
+
+  function syncPresetHighlight() {
+    document.querySelectorAll('.preset-btn').forEach((b) => {
+      b.classList.toggle('on', b.dataset.id === activePresetId);
+    });
+  }
+
+  function syncSliders() {
+    const obj = getActiveObj();
+    Object.keys(sliderInputs).forEach((k) => {
+      const { inp, out, def } = sliderInputs[k];
+      const v = obj[k];
+      inp.value = v;
+      out.textContent = def.fmt(v);
+      // Disable corner radius when editing pill-only targets
+      if (k === 'cardRadius') {
+        inp.disabled = (activeScope === 'slider' || activeScope === 'tabDock' || activeScope === 'tabPill');
+        inp.parentElement.style.opacity = inp.disabled ? '0.35' : '1';
+      }
+    });
+  }
+
+  function exportPayload() {
+    const roundObj = (o) => {
+      const r = {};
+      for (const k in o) r[k] = Math.round(o[k] * 1000) / 1000;
+      return r;
+    };
+    return {
+      preset: activePresetId,
+      card: roundObj(state.card),
+      slider: roundObj(state.slider),
+      tabDock: roundObj(state.tabDock),
+      tabPill: roundObj(state.tabPill),
+    };
+  }
+
+  function updateJsonBox() {
+    $('#jsonOut').value = JSON.stringify(exportPayload(), null, 2);
+  }
+
+  function syncAllUI() {
+    syncPresetHighlight();
+    syncSliders();
+    updateJsonBox();
+  }
+
+  // Scope Tabs
+  document.querySelectorAll('#scopeTabs .scope-tab').forEach((b) => {
+    b.onclick = () => {
+      activeScope = b.dataset.scope;
+      document.querySelectorAll('#scopeTabs .scope-tab').forEach((x) => x.classList.toggle('on', x === b));
+      syncSliders();
+    };
+  });
+
+  // Wallpaper Switcher
+  document.querySelectorAll('#bgSwitch .bg-pill').forEach((b) => {
+    b.onclick = () => {
+      bgMode = b.dataset.bg;
+      document.querySelectorAll('#bgSwitch .bg-pill').forEach((x) => x.classList.toggle('on', x === b));
+    };
+  });
+
+  // Hold to Compare Original App
+  const btnCompare = $('#btnCompare');
+  const setCompare = (on) => {
+    holdingCompare = on;
+    btnCompare.classList.toggle('holding', on);
+    $('#compareBanner').classList.toggle('show', on);
+  };
+  btnCompare.addEventListener('pointerdown', () => setCompare(true));
+  window.addEventListener('pointerup', () => setCompare(false));
+  btnCompare.addEventListener('pointerleave', () => setCompare(false));
+
+  // Export & Reset Buttons
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(t._h);
+    t._h = setTimeout(() => t.classList.remove('on'), 1800);
+  }
+  $('#btnCopy').onclick = () => {
+    const txt = JSON.stringify(exportPayload(), null, 2);
+    $('#jsonOut').value = txt;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => toast('参数 JSON 已复制！直接粘贴发给我就行')).catch(() => {
+        $('#jsonOut').classList.add('show');
+        $('#jsonOut').select();
+        document.execCommand('copy');
+        toast('参数 JSON 已复制！');
+      });
+    } else {
+      $('#jsonOut').classList.add('show');
+      $('#jsonOut').select();
+      document.execCommand('copy');
+      toast('参数 JSON 已复制！');
+    }
+  };
+  $('#btnToggleJson').onclick = () => {
+    updateJsonBox();
+    $('#jsonOut').classList.toggle('show');
+  };
+  $('#btnReset').onclick = () => {
+    activePresetId = 'current';
+    state = makeCurrentAppState();
+    syncAllUI();
+    toast('已恢复当前 APP 原版参数');
+  };
+
+  // Interactive Bottom Tab Dock Clicks
+  document.querySelectorAll('#tabDockHit .tab-item').forEach((item) => {
+    item.onclick = () => {
+      activeTab = Number(item.dataset.tab);
+      document.querySelectorAll('#tabDockHit .tab-item').forEach((x, idx) => x.classList.toggle('active', idx === activeTab));
+    };
+  });
+
+  // Interactive Slide-to-Launch Dragging
+  const sliderHit = $('#sliderHit');
+  const sliderThumb = $('#sliderThumb');
+  const sliderLabel = $('#sliderLabel');
+  let draggingSlider = false;
+  let sliderStartX = 0;
+  let sliderBaseP = 0;
+  sliderHit.addEventListener('pointerdown', (e) => {
+    draggingSlider = true;
+    sliderStartX = e.clientX;
+    sliderBaseP = sliderProgress;
+    sliderHit.setPointerCapture && sliderHit.setPointerCapture(e.pointerId);
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!draggingSlider) return;
+    const travel = 333 - 68;
+    sliderProgress = clamp(sliderBaseP + (e.clientX - sliderStartX) / travel, 0, 1);
+  });
+  window.addEventListener('pointerup', () => {
+    if (!draggingSlider) return;
+    draggingSlider = false;
+    if (sliderProgress > 0.82) toast('Slide to launch 触发成功 ✨');
+    // Spring back gently
+    const back = () => {
+      if (draggingSlider) return;
+      sliderProgress *= 0.82;
+      if (sliderProgress > 0.004) requestAnimationFrame(back);
+      else sliderProgress = 0;
+    };
+    requestAnimationFrame(back);
+  });
+
+  // ---- Mini Chrono Analog Canvas inside Active Clock Theme Card ----
+  const miniCanvas = $('#miniClock');
+  const mctx = miniCanvas.getContext('2d');
+  function drawMiniChrono(nowMs) {
+    const W = miniCanvas.width, H = miniCanvas.height;
+    const cx = W / 2, cy = H / 2, R = W * 0.46;
+    mctx.clearRect(0, 0, W, H);
+    const d = new Date(nowMs);
+    const sec = d.getSeconds() + d.getMilliseconds() / 1000;
+    const min = d.getMinutes() + sec / 60;
+    const hr = (d.getHours() % 12) + min / 60;
+
+    // Dial ring
+    mctx.beginPath();
+    mctx.arc(cx, cy, R, 0, Math.PI * 2);
+    mctx.fillStyle = '#0D0E12';
+    mctx.fill();
+    mctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    mctx.lineWidth = 1.4;
+    mctx.stroke();
+
+    for (let i = 0; i < 60; i++) {
+      const a = (i / 60) * Math.PI * 2 - Math.PI / 2;
+      const maj = i % 5 === 0;
+      mctx.beginPath();
+      mctx.moveTo(cx + Math.cos(a) * R * (maj ? 0.80 : 0.88), cy + Math.sin(a) * R * (maj ? 0.80 : 0.88));
+      mctx.lineTo(cx + Math.cos(a) * R * 0.94, cy + Math.sin(a) * R * 0.94);
+      mctx.strokeStyle = maj ? 'rgba(255,255,255,0.78)' : 'rgba(255,255,255,0.22)';
+      mctx.lineWidth = maj ? 1.8 : 0.9;
+      mctx.stroke();
+    }
+    // Cyan battery sub-dial arc at 6 o'clock
+    const bcy = cy + R * 0.34, br = R * 0.24;
+    mctx.beginPath();
+    mctx.arc(cx, bcy, br, Math.PI * 0.72, Math.PI * 2.28);
+    mctx.strokeStyle = '#2AD8FF';
+    mctx.lineWidth = 2.6;
+    mctx.lineCap = 'round';
+    mctx.stroke();
+
+    // Hour, Minute, Orange Second hands
+    const ha = (hr / 12) * Math.PI * 2 - Math.PI / 2;
+    const ma = (min / 60) * Math.PI * 2 - Math.PI / 2;
+    const sa = (sec / 60) * Math.PI * 2 - Math.PI / 2;
+
+    mctx.lineCap = 'round';
+    mctx.beginPath();
+    mctx.moveTo(cx, cy);
+    mctx.lineTo(cx + Math.cos(ha) * R * 0.50, cy + Math.sin(ha) * R * 0.50);
+    mctx.strokeStyle = '#FFFFFF'; mctx.lineWidth = 3.2; mctx.stroke();
+
+    mctx.beginPath();
+    mctx.moveTo(cx, cy);
+    mctx.lineTo(cx + Math.cos(ma) * R * 0.74, cy + Math.sin(ma) * R * 0.74);
+    mctx.strokeStyle = '#FFFFFF'; mctx.lineWidth = 2.2; mctx.stroke();
+
+    mctx.beginPath();
+    mctx.moveTo(cx - Math.cos(sa) * R * 0.16, cy - Math.sin(sa) * R * 0.16);
+    mctx.lineTo(cx + Math.cos(sa) * R * 0.84, cy + Math.sin(sa) * R * 0.84);
+    mctx.strokeStyle = '#FF6A2E'; mctx.lineWidth = 1.4; mctx.stroke();
+
+    mctx.beginPath();
+    mctx.arc(cx, cy, 3.2, 0, Math.PI * 2);
+    mctx.fillStyle = '#FF6A2E';
+    mctx.fill();
+  }
+
+  // ---- REAL-TIME WEBGL2 ENGINE (1:1 Android AGSL Liquid Glass Optics!) ----
+  const glCanvas = $('#glCanvas');
+  const gl = glCanvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
+
+  const VERT = `#version 300 es
+  in vec2 aPos;
+  out vec2 vUv;
+  void main() {
+    vUv = aPos * 0.5 + 0.5;
+    gl_Position = vec4(aPos, 0.0, 1.0);
+  }`;
+
+  const FRAG = `#version 300 es
+  precision highp float;
+  in vec2 vUv;
+  out vec4 fragColor;
+
+  uniform sampler2D uNebula;
+  uniform vec2 uImgSize;
+  uniform vec2 uRes;      // logical 373 x 800 screen px
+  uniform float uTime;
+  uniform int uBgMode;    // 0 nebula, 1 midnight, 2 oled
+  uniform float uHasTex;
+  uniform float uSliderProg;
+
+  // 5 Glass surfaces: 0=NextAlarm, 1=ThemeCard, 2=SliderTrack, 3=TabDock, 4=TabActivePill
+  uniform vec4 uRect[5];  // x, y, w, h in top-left logical px
+  uniform float uRad[5];  // corner radius in logical px
+
+  // Per-surface optical parameters (4 vec4 packs per surface -> 20 exact params!)
+  // P0: (rimWidth, rimSoftness, rimBaseAlpha, rimSpecular)
+  // P1: (lightAngleRad, twinDiagonal, specularFocus, rimChroma)
+  // P2: (outerDarkEdge, rimInset, bevelWidth, refractStrength)
+  // P3: (chromaSplit, fresnelGlow, fresnelPower, topSheen)
+  // P4: (innerBounce, innerShadow, blurPx, veilAlpha)
+  // P5: (whiteLift, saturation, shadowAlpha, isActivePill)
+  uniform vec4 uP0[5];
+  uniform vec4 uP1[5];
+  uniform vec4 uP2[5];
+  uniform vec4 uP3[5];
+  uniform vec4 uP4[5];
+  uniform vec4 uP5[5];
+
+  float sdRoundRect(vec2 p, vec2 b, float r) {
+    vec2 q = abs(p) - b + vec2(r);
+    return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+  }
+
+  vec2 rectGrad(vec2 p, vec2 b, float r) {
+    vec2 inner = max(b - vec2(r), vec2(0.0));
+    vec2 s = vec2(p.x >= 0.0 ? 1.0 : -1.0, p.y >= 0.0 ? 1.0 : -1.0);
+    vec2 q = abs(p) - inner;
+    if (q.x > 0.0 || q.y > 0.0) {
+      return normalize(s * max(q, 0.0) + vec2(1e-5));
+    }
+    return q.x > q.y ? vec2(s.x, 0.0) : vec2(0.0, s.y);
+  }
+
+  // Exact VoltDock Flowing Orion Nebula sampler
+  vec3 sampleBg(vec2 px) {
+    vec2 uv = px / max(uRes, vec2(1.0));
+    if (uBgMode == 2) {
+      return vec3(0.014, 0.015, 0.020);
+    }
+    if (uBgMode == 1) {
+      vec3 c = vec3(0.032, 0.036, 0.068);
+      c += vec3(0.32, 0.16, 0.56) * exp(-length(uv - vec2(0.25, 0.30)) * 2.3) * 0.55;
+      c += vec3(0.14, 0.34, 0.62) * exp(-length(uv - vec2(0.80, 0.65)) * 2.1) * 0.45;
+      c += vec3(0.54, 0.22, 0.34) * exp(-length(uv - vec2(0.55, 0.85)) * 2.4) * 0.35;
+      return c;
+    }
+    if (uHasTex < 0.5) {
+      return vec3(0.14, 0.08, 0.12);
+    }
+    // Portrait +90 deg rotated Hubble Orion Nebula framing matching OrionNebulaLiveBackground.kt
+    float viewAspect = uRes.x / max(uRes.y, 1.0);
+    float imgAspect = uImgSize.x / max(uImgSize.y, 1.0);
+    vec2 centered = (uv - 0.5) * vec2(viewAspect, 1.0);
+    vec2 rotP = vec2(-centered.y, centered.x);
+    float breath = 1.08 + 0.012 * sin(uTime * 0.25);
+    float fitScale = min(imgAspect, 1.0 / max(viewAspect, 0.001)) / breath;
+    vec2 imgUv = vec2(rotP.x / imgAspect, rotP.y) * fitScale + 0.5;
+    imgUv.x += sin(uTime * 0.16) * 0.006;
+    imgUv.y += cos(uTime * 0.12) * 0.005;
+    // Flip V for WebGL image upload
+    imgUv = clamp(imgUv, vec2(0.002), vec2(0.998));
+    return texture(uNebula, vec2(imgUv.x, imgUv.y)).rgb;
+  }
+
+  // Smooth 8-tap golden-angle optical frost blur
+  vec3 sampleFrosted(vec2 px, float blurPx) {
+    if (blurPx < 0.25) return sampleBg(px);
+    vec3 acc = sampleBg(px) * 0.22;
+    float wSum = 0.22;
+    for (int i = 0; i < 8; i++) {
+      float fi = float(i) + 0.5;
+      float r = sqrt(fi / 8.0) * blurPx * 1.45;
+      float a = fi * 2.39996323;
+      float w = exp(-0.5 * (fi / 8.0) * 1.8);
+      acc += sampleBg(px + vec2(cos(a), sin(a)) * r) * w;
+      wSum += w;
+    }
+    return acc / wSum;
+  }
+
+  vec3 renderGlassLayer(int idx, vec2 px, vec3 underCol) {
+    vec4 rc = uRect[idx];
+    vec2 halfSz = rc.zw * 0.5;
+    vec2 center = rc.xy + halfSz;
+    vec2 q = px - center;
+    float r = min(uRad[idx], min(halfSz.x, halfSz.y));
+    float dq = sdRoundRect(q, halfSz, r);
+
+    vec4 P0 = uP0[idx];
+    vec4 P1 = uP1[idx];
+    vec4 P2 = uP2[idx];
+    vec4 P3 = uP3[idx];
+    vec4 P4 = uP4[idx];
+    vec4 P5 = uP5[idx];
+
+    float rimWidth        = P0.x;
+    float rimSoftness     = P0.y;
+    float rimBaseAlpha    = P0.z;
+    float rimSpecular     = P0.w;
+    float lightAngle      = P1.x;
+    float twinDiagonal    = P1.y;
+    float specularFocus   = P1.z;
+    float rimChroma       = P1.w;
+    float outerDarkEdge   = P2.x;
+    float rimInset        = P2.y;
+    float bevelWidth      = P2.z;
+    float refractStrength = P2.w;
+    float chromaSplit     = P3.x;
+    float fresnelGlow     = P3.y;
+    float fresnelPower    = P3.z;
+    float topSheenAmt     = P3.w;
+    float innerBounceAmt  = P4.x;
+    float innerShadowAmt  = P4.y;
+    float blurPx          = P4.z;
+    float veilAlpha       = P4.w;
+    float whiteLift       = P5.x;
+    float saturation      = P5.y;
+    float shadowAlpha     = P5.z;
+    float isActivePill    = P5.w;
+
+    // 1. Wide diffused floating shadow outside card
+    vec3 col = underCol;
+    if (shadowAlpha > 0.002 && dq > -1.0) {
+      float dSh = sdRoundRect(q - vec2(0.0, 9.0), halfSz * 0.96, r);
+      float sh = (1.0 - smoothstep(-6.0, 26.0, dSh)) * shadowAlpha * smoothstep(-1.0, 1.5, dq);
+      col *= (1.0 - sh);
+    }
+
+    float mask = 1.0 - smoothstep(-0.75, 0.75, dq);
+    if (mask <= 0.001) return col;
+
+    // 2. Sculpted Dome Bevel & Inward Corner Refraction
+    float bevel = min(min(halfSz.x, halfSz.y) * 0.75, bevelWidth);
+    float tDome = clamp(-dq / max(bevel, 1.0), 0.0, 1.0);
+    float h = sqrt(max(0.0, 1.0 - (1.0 - tDome) * (1.0 - tDome)));
+    vec2 dir = rectGrad(q, halfSz, r);
+    float nz = clamp(h, 0.0, 1.0);
+    float edge = 1.0 - smoothstep(0.0, bevel, -dq);
+
+    vec2 bend = -dir * (16.0 * refractStrength) * pow(max(edge, 0.0001), 2.1)
+              - (q / max(length(q), 1.0)) * (7.5 * refractStrength) * pow(max(edge, 0.0001), 3.6);
+    float split = chromaSplit * pow(max(edge, 0.0001), 1.7);
+
+    // Sample backdrop (for Active Pill, blend nicely over the Tab Dock underneath!)
+    vec3 frosted = (isActivePill > 0.5)
+      ? mix(underCol, sampleFrosted(px + bend, blurPx), 0.65)
+      : sampleFrosted(px + bend, blurPx);
+
+    if (split > 0.004) {
+      float rCh = sampleBg(px + bend * (1.0 + split * 2.2)).r;
+      float bCh = sampleBg(px + bend * (1.0 - split * 2.2)).b;
+      frosted.r = mix(frosted.r, rCh, 0.52);
+      frosted.b = mix(frosted.b, bCh, 0.52);
+    }
+
+    // 3. Vibrant optical clarity + cosmic dark veil + white frost lift
+    float luma = dot(frosted, vec3(0.2126, 0.7152, 0.0722));
+    vec3 vivid = clamp(mix(vec3(luma), frosted, saturation), 0.0, 1.0);
+    float vFrac = clamp((px.y - rc.y) / max(rc.w, 1.0), 0.0, 1.0);
+    vec3 veilCol = mix(vec3(0.071, 0.086, 0.133), vec3(0.039, 0.047, 0.086), vFrac);
+    vec3 glass = mix(vivid, veilCol, clamp(veilAlpha * mix(0.85, 1.15, vFrac), 0.0, 0.85));
+    glass = mix(glass, vec3(0.96, 0.97, 1.0), whiteLift);
+
+    // Optional Slider trailing blue liquid glow when user drags slider
+    if (idx == 2 && uSliderProg > 0.01) {
+      float fillEnd = rc.x + 34.0 + uSliderProg * (rc.z - 68.0);
+      float fillMask = smoothstep(fillEnd + 14.0, fillEnd - 18.0, px.x);
+      glass = mix(glass, vec3(0.20, 0.57, 1.0), fillMask * 0.48 * uSliderProg);
+    }
+
+    // Subtle internal top reflection sheen + lower-right light-pipe bounce + edge inner shadow
+    float topBand = (1.0 - smoothstep(-halfSz.y, 0.0, q.y)) * smoothstep(-halfSz.y, -halfSz.y * 0.18, q.y);
+    glass += vec3(0.96, 0.98, 1.0) * topBand * topSheenAmt;
+
+    float down = clamp(dir.y, 0.0, 1.0);
+    float right = clamp(dir.x, 0.0, 1.0);
+    float bounce = smoothstep(-bevel * 0.78, -1.0, dq)
+      * pow(max(0.0001, clamp(down * 0.82 + right * 0.58, 0.0, 1.0)), 1.7) * innerBounceAmt;
+    glass += vec3(1.0, 0.98, 0.95) * bounce;
+
+    float inShad = smoothstep(-bevel * 0.55, 0.0, dq) * innerShadowAmt;
+    glass *= (1.0 - inShad);
+
+    // 4. DIRECTIONAL SPECULAR CRYSTAL RIM + SILKY FRESNEL BEVEL
+    float fresnel = pow(max(0.0001, clamp(1.0 - nz, 0.0, 1.0)), fresnelPower);
+    float rimLine = 1.0 - smoothstep(0.0, max(0.35, rimWidth * rimSoftness), abs(dq + rimInset));
+
+    // Directional twin-diagonal light vector (lightAngle in radians, 0 = right, 315 deg = top-left)
+    vec2 lightVec = vec2(cos(lightAngle), sin(lightAngle));
+    float dMain = clamp(dot(dir, lightVec), 0.0, 1.0);
+    float dTwin = clamp(dot(dir, -lightVec), 0.0, 1.0);
+    float specArc = pow(max(0.0001, dMain), specularFocus)
+                  + twinDiagonal * pow(max(0.0001, dTwin), specularFocus * 1.12);
+
+    float rimIntensity = clamp(rimBaseAlpha + rimSpecular * specArc, 0.0, 1.25);
+
+    // Subtle cool-lavender / warm-peach iridescent rim tint
+    vec3 iridTint = mix(vec3(0.80, 0.82, 1.0), vec3(1.0, 0.86, 0.74), clamp(dir.x * 0.5 + 0.5, 0.0, 1.0));
+    vec3 rimCol = mix(vec3(1.0), iridTint, rimChroma);
+
+    // Soft additive + screen-like glass blend (never muddy gray!)
+    float totalRim = clamp(rimLine * rimIntensity + fresnel * fresnelGlow * (0.45 + 0.55 * specArc), 0.0, 0.96);
+    glass = mix(glass, rimCol, totalRim);
+
+    // Optional outer dark hairline edge (set to 0% to eliminate double-wire look!)
+    if (outerDarkEdge > 0.001) {
+      float outerLine = 1.0 - smoothstep(0.0, 0.9, abs(dq + 0.25));
+      glass *= (1.0 - outerLine * outerDarkEdge);
+    }
+
+    return mix(col, clamp(glass, 0.0, 1.0), mask);
+  }
+
+  void main() {
+    // Top-left logical coordinate space matching DOM layout (373 x 800)
+    vec2 px = vec2(vUv.x * uRes.x, (1.0 - vUv.y) * uRes.y);
+    vec3 col = sampleBg(px);
+
+    // Render all 5 glass components back-to-front (Tab Active Pill renders cleanly over Tab Dock!)
+    col = renderGlassLayer(0, px, col); // Next Alarm Card
+    col = renderGlassLayer(1, px, col); // Active Clock Theme Card
+    col = renderGlassLayer(2, px, col); // Slide to launch Track
+    col = renderGlassLayer(3, px, col); // Bottom Tab Dock
+    col = renderGlassLayer(4, px, col); // Bottom Tab Active Pill
+
+    fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+  }`;
+
+  function compileShader(type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+      throw new Error(gl.getShaderInfoLog(sh));
+    }
+    return sh;
+  }
+
+  let prog = null, vao = null, tex = null, uni = {};
+  let imgW = 1024, imgH = 1024, hasTex = 0;
+
+  if (gl) {
+    prog = gl.createProgram();
+    gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      console.error(gl.getProgramInfoLog(prog));
+    }
+
+    vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'aPos');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([20, 15, 25, 255]));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+    const img = new Image();
+    img.onload = () => {
+      imgW = img.naturalWidth || 1024;
+      imgH = img.naturalHeight || 1024;
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      hasTex = 1;
+    };
+    img.src = window.ORION_NEBULA_DATA_URI || 'bg_orion_nebula.jpg';
+
+    ['uNebula','uImgSize','uRes','uTime','uBgMode','uHasTex','uSliderProg','uRect','uRad','uP0','uP1','uP2','uP3','uP4','uP5']
+      .forEach((n) => { uni[n] = gl.getUniformLocation(prog, n); });
+  }
+
+  // Reusable typed arrays for zero-GC 60fps uniforms
+  const uRectArr = new Float32Array(20);
+  const uRadArr = new Float32Array(5);
+  const uP0Arr = new Float32Array(20);
+  const uP1Arr = new Float32Array(20);
+  const uP2Arr = new Float32Array(20);
+  const uP3Arr = new Float32Array(20);
+  const uP4Arr = new Float32Array(20);
+  const uP5Arr = new Float32Array(20);
+
+  function packSurface(idx, x, y, w, h, rad, p, isActivePill) {
+    const o = idx * 4;
+    uRectArr[o] = x; uRectArr[o + 1] = y; uRectArr[o + 2] = w; uRectArr[o + 3] = h;
+    uRadArr[idx] = rad;
+    uP0Arr[o] = p.rimWidth; uP0Arr[o + 1] = p.rimSoftness; uP0Arr[o + 2] = p.rimBaseAlpha; uP0Arr[o + 3] = p.rimSpecular;
+    uP1Arr[o] = (p.lightAngle * Math.PI) / 180; uP1Arr[o + 1] = p.twinDiagonal; uP1Arr[o + 2] = p.specularFocus; uP1Arr[o + 3] = p.rimChroma;
+    uP2Arr[o] = p.outerDarkEdge; uP2Arr[o + 1] = p.rimInset; uP2Arr[o + 2] = p.bevelWidth; uP2Arr[o + 3] = p.refractStrength;
+    uP3Arr[o] = p.chromaSplit; uP3Arr[o + 1] = p.fresnelGlow; uP3Arr[o + 2] = p.fresnelPower; uP3Arr[o + 3] = p.topSheen;
+    uP4Arr[o] = p.innerBounce; uP4Arr[o + 1] = p.innerShadow; uP4Arr[o + 2] = p.blurPx; uP4Arr[o + 3] = p.veilAlpha;
+    uP5Arr[o] = p.whiteLift; uP5Arr[o + 1] = p.saturation; uP5Arr[o + 2] = p.shadowAlpha; uP5Arr[o + 3] = isActivePill ? 1 : 0;
+  }
+
+  let lastMs = performance.now();
+  function frame(nowMs) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.05, Math.max(0.001, (nowMs - lastMs) / 1000));
+    lastMs = nowMs;
+
+    // Update status clock text
+    const d = new Date();
+    $('#statusTime').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    drawMiniChrono(Date.now());
+
+    // Spring animate active tab pill position (0..2)
+    const accel = (activeTab - tabSpringX) * 260 - tabSpringV * 24;
+    tabSpringV += accel * dt;
+    tabSpringX += tabSpringV * dt;
+
+    // Update interactive slider thumb visual position
+    const travel = 333 - 68;
+    sliderThumb.style.transform = `translateX(${(sliderProgress * travel).toFixed(1)}px)`;
+    sliderLabel.style.opacity = String(clamp(1 - sliderProgress * 1.9, 0, 1));
+
+    if (!gl || !prog) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = glCanvas.getBoundingClientRect();
+    const cw = Math.max(2, Math.round(rect.width * dpr));
+    const ch = Math.max(2, Math.round(rect.height * dpr));
+    if (glCanvas.width !== cw || glCanvas.height !== ch) {
+      glCanvas.width = cw;
+      glCanvas.height = ch;
+    }
+
+    const active = holdingCompare ? originalBaseline : state;
+    const W = rect.width || 373;
+    const H = rect.height || 800;
+
+    // Exact logical layout rectangles matching DOM overlay!
+    packSurface(0, 192, 100, 161, 128, active.card.cardRadius, active.card, false);        // Next Alarm Card
+    packSurface(1, 20,  242, 333, 262, active.card.cardRadius, active.card, false);        // Active Clock Theme Card
+    packSurface(2, 20,  518, 333, 68,  34,                     active.slider, false);      // Slide to launch Track
+    packSurface(3, 20,  H - 84, 333, 58, 29,                   active.tabDock, false);     // Bottom Tab Dock
+
+    const pillW = (333 - 10) / 3;
+    const pillX = 25 + tabSpringX * pillW;
+    packSurface(4, pillX, H - 79, pillW, 48, 24,               active.tabPill, true);      // Active Tab Pill
+
+    gl.viewport(0, 0, cw, ch);
+    gl.useProgram(prog);
+    gl.bindVertexArray(vao);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.uniform1i(uni.uNebula, 0);
+    gl.uniform2f(uni.uImgSize, imgW, imgH);
+    gl.uniform2f(uni.uRes, W, H);
+    gl.uniform1f(uni.uTime, nowMs / 1000);
+    gl.uniform1i(uni.uBgMode, bgMode === 'nebula' ? 0 : bgMode === 'midnight' ? 1 : 2);
+    gl.uniform1f(uni.uHasTex, hasTex);
+    gl.uniform1f(uni.uSliderProg, sliderProgress);
+    gl.uniform4fv(uni.uRect, uRectArr);
+    gl.uniform1fv(uni.uRad, uRadArr);
+    gl.uniform4fv(uni.uP0, uP0Arr);
+    gl.uniform4fv(uni.uP1, uP1Arr);
+    gl.uniform4fv(uni.uP2, uP2Arr);
+    gl.uniform4fv(uni.uP3, uP3Arr);
+    gl.uniform4fv(uni.uP4, uP4Arr);
+    gl.uniform4fv(uni.uP5, uP5Arr);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+  }
+
+  syncAllUI();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

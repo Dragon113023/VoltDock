@@ -1,0 +1,130 @@
+<resources>
+    <string name="hero_subtitle">开源纯净 · 安卓智能充电桌面副屏</string>
+    <string name="hero_launch_button">立即进入横屏副屏</string>
+    <string name="hero_slide_hint">向右滑动 · 立即进入横屏副屏</string>
+    <string name="hero_slide_short_hint">向右滑动进入副屏</string>
+    <string name="hero_slide_confirmed">正在进入</string>
+    <string name="hero_slide_release">滑至最右侧释放进入横屏副屏</string>
+    <string name="hero_slide_launching">正在启动横屏副屏…</string>
+
+    <string name="tab_home">主页</string>
+    <string name="tab_themes">表盘</string>
+    <string name="tab_settings">设置</string>
+
+    <string name="home_greeting_charging">正在充电 · 随时启程</string>
+    <string name="home_greeting_ready">横置充电，即刻变身</string>
+    <string name="home_metric_power">实时电量</string>
+    <string name="home_metric_alarm">下次闹钟</string>
+    <string name="home_status_charging">充电中</string>
+    <string name="home_status_unplugged">未连接电源</string>
+    <string name="home_wake_ready_short">自动唤醒已就绪</string>
+    <string name="home_wake_setup_short">待授权 %1$d/%2$d</string>
+    <string name="home_active_theme_label">当前生效表盘</string>
+    <string name="home_switch_theme_link">切换表盘</string>
+    <string name="home_live_badge">实时</string>
+
+    <string name="themes_page_title">表盘主题</string>
+    <string name="themes_page_subtitle">左右滑动实时预览 %1$d 款动态充电表盘</string>
+    <string name="themes_vertical_subtitle">上下滑动切换 · %1$d 款实时动态表盘</string>
+    <string name="themes_display_options_cd">表盘显示细节</string>
+    <string name="themes_preview_fullscreen">全屏预览</string>
+    <string name="themes_state_active">当前已启用</string>
+    <string name="themes_action_apply">应用此表盘</string>
+    <string name="themes_active_short">已启用</string>
+    <string name="themes_apply_short">应用</string>
+
+    <string name="settings_page_title">偏好设置</string>
+    <string name="settings_page_subtitle">唤醒触发、OLED 护屏与系统权限体检</string>
+    <string name="test_wake_countdown_short">快锁屏 · %1$d秒</string>
+
+    <string name="onboarding_title_incomplete">自动唤醒快速配置（%1$d/%2$d）</string>
+    <string name="onboarding_title_ready">自动唤醒权限已就绪（%1$d/%2$d）</string>
+    <string name="onboarding_subtitle_incomplete">完成下方权限授权后，锁屏横置充电即可稳定自动弹出副屏。</string>
+    <string name="onboarding_subtitle_ready">核心权限已全部开启，点下方 3 秒延时测试可立即验证锁屏唤醒效果。</string>
+    <string name="rom_tip_label">已识别机型：%1$s</string>
+    <string name="rom_tip_vivo">OriginOS 建议：点右侧「应用详情」→ 权限管理 → 开启「悬浮窗」「锁屏显示」「后台弹出界面」，并在耗电管理设为「允许高耗电」。</string>
+    <string name="rom_tip_xiaomi">澎湃 OS / MIUI 建议：点右侧「应用详情」→ 权限管理 → 开启「后台弹出界面」「锁屏显示」与「自启动」，省电策略选「无限制」。</string>
+    <string name="rom_tip_oppo">ColorOS 建议：点右侧「应用详情」→ 耗电管理 → 开启「允许完全后台行为」与「允许自启动」，并授予悬浮窗权限。</string>
+    <string name="rom_tip_huawei">鸿蒙 / MagicOS 建议：在电池 → 应用启动管理中改为手动管理，开启「允许自启动」与「允许后台活动」。</string>
+    <string name="rom_tip_samsung">One UI 建议：将电池设为「不受限制」，也可以直接在「显示 → 屏幕保护程序」中原生选用 VoltDock。</string>
+    <string name="rom_tip_stock">原生安卓建议：可直接打开「设置 → 显示 → 屏幕保护程序」选择 VoltDock 作为充电原生屏保。</string>
+    <string name="rom_open_app_info">打开应用详情</string>
+    <string name="test_wake_button">3 秒锁屏唤醒测试</string>
+    <string name="test_wake_countdown">请立刻按电源键锁屏… %1$d 秒后弹出</string>
+
+    <string name="section_clock_faces">表盘样式（%1$d 款）</string>
+    <string name="clock_desc_neon">撞色大数字</string>
+    <string name="clock_desc_flip">3D 机械翻页</string>
+    <string name="clock_desc_analog">精密指针盘</string>
+    <string name="clock_desc_nixie">辉光管 · 床头微呼吸</string>
+    <string name="clock_desc_pixel">像素猫 · 点击/拔电互动</string>
+    <string name="clock_desc_nothing">工业点阵 · 电流环</string>
+    <string name="clock_desc_dala_constellation">Dala 智域星云 · 3D 正四棱锥</string>
+    <string name="clock_desc_dala_orbital">Dala 轨道日晷 · 轨道 / 旋涡 / 弧阵</string>
+    <string name="clock_desc_dala_monolith">Dala 浮字纪元 · 能量星河</string>
+    <string name="clock_desc_solstice">日晷折射 · 光学棱镜色散</string>
+    <string name="clock_desc_corona">日冕时刻 · 实时全天色温日食</string>
+    <string name="clock_desc_obelisk">光影石碑 · 建筑长影与电量光缝</string>
+    <string name="clock_desc_meridian">水光焦散 · 触水物理折射波纹</string>
+    <string name="clock_desc_chroma">二向色镜 · 薄膜干涉悬浮玻璃</string>
+    <string name="clock_desc_pendulum">重力单摆 · 动态光学反色剪影</string>
+    <string name="clock_desc_solari">机械滚筒 · 3D 曲面连续秒筒</string>
+    <string name="clock_desc_silk">流体丝绸 · 3D 声波织物光泽</string>
+
+    <string name="section_auto_trigger">自动唤醒与触发</string>
+    <string name="setting_auto_launch_title">充电自动唤醒副屏</string>
+    <string name="setting_auto_launch_desc">连接电源时轻量监听姿态并自动切入 VoltDock</string>
+    <string name="setting_landscape_only_title">仅横屏稳态触发（防误触）</string>
+    <string name="setting_landscape_only_desc">需锁屏且横置静置 1.5 秒才弹出，避免打游戏或看剧时误触</string>
+    <string name="setting_auto_exit_title">拔掉充电线自动退出</string>
+    <string name="setting_auto_exit_desc">断开电源后自动关闭副屏界面</string>
+
+    <string name="section_display_care">OLED 护屏与亮度调节</string>
+    <string name="setting_burn_in_title">OLED 像素微移防烧屏</string>
+    <string name="setting_burn_in_desc">每分钟渲染层零重组微偏移，科学保护 OLED 面板</string>
+    <string name="setting_auto_night_title">环境光自动夜间红光模式</string>
+    <string name="setting_auto_night_desc">双阈值迟滞滤波，暗光自动切换深红护眼且不闪烁</string>
+    <string name="setting_night_lux_label">暗光触发阈值：%1$d lux（高于 %2$d lux 自动退出）</string>
+    <string name="setting_night_brightness_label">夜间 / 床头红光亮度：%1$d%%</string>
+    <string name="setting_standby_brightness_label">副屏自定义亮度：%1$d%%（在副屏内上下滑动可随时微调）</string>
+    <string name="setting_standby_brightness_auto">副屏亮度：跟随系统（在副屏内上下滑动可无极调光）</string>
+    <string name="setting_brightness_reset">恢复自动</string>
+    <string name="setting_force_night_title">立即强制开启夜间红光（预览用）</string>
+    <string name="setting_force_night_desc">不受环境光限制，随时预览暗红护眼效果</string>
+    <string name="setting_proximity_title">距离传感器遮挡自动熄黑</string>
+    <string name="setting_proximity_desc">手机正面朝下或被遮挡时自动黑屏省电</string>
+
+    <string name="section_clock_prefs">表盘显示细节</string>
+    <string name="setting_24h_title">24 小时制</string>
+    <string name="setting_24h_desc">关闭则切换为 12 小时制并显示 AM/PM</string>
+    <string name="setting_seconds_title">显示秒数 / 秒针</string>
+    <string name="setting_seconds_desc">关闭后降频为整分刷新，进一步降低整夜挂机功耗</string>
+    <string name="setting_date_title">显示日期与星期</string>
+    <string name="setting_date_desc">在表盘上方或侧边展示当前日期</string>
+    <string name="setting_battery_pill_title">显示充电状态遥测</string>
+    <string name="setting_battery_pill_desc">展示电量百分比、估算充电功率 (W) 与电池温度 (°C)</string>
+    <string name="setting_next_alarm_title">显示下一次系统闹钟</string>
+    <string name="setting_next_alarm_active">已读取到下次闹钟：%1$s（零权限自动同步）</string>
+    <string name="setting_next_alarm_none">当前未设置即将响铃的系统闹钟</string>
+
+    <string name="section_permissions">权限明细与原生屏保</string>
+    <string name="perm_overlay_title">悬浮窗 / 后台弹出权限</string>
+    <string name="perm_overlay_granted">已授权（锁屏充电可稳定拉起）</string>
+    <string name="perm_overlay_missing">点击前往授权，允许后台拉起副屏</string>
+    <string name="perm_battery_title">忽略电池优化（防杀后台）</string>
+    <string name="perm_battery_granted">已加入白名单（防止系统清理监听服务）</string>
+    <string name="perm_battery_missing">点击设为不限制后台耗电</string>
+    <string name="perm_notif_title">通知权限（静音常驻提示）</string>
+    <string name="perm_notif_granted">已授权</string>
+    <string name="perm_notif_missing">点击授予通知权限，保障前台监听稳定运行</string>
+    <string name="perm_fsi_title">全屏锁屏唤醒权限</string>
+    <string name="perm_fsi_granted">已授权（Android 14+ 锁屏可稳定全屏弹出）</string>
+    <string name="perm_fsi_missing">点击授予全屏通知权限，确保锁屏状态可直接弹出副屏</string>
+    <string name="perm_oem_lock_title">锁屏显示与后台弹出（本机型必开）</string>
+    <string name="perm_oem_lock_granted">已授权（锁屏充电横置可直接显示表盘）</string>
+    <string name="perm_oem_lock_missing">未开启会导致锁屏只亮屏不显示表盘，点此直达权限页开启「锁屏显示」与「后台弹出界面」</string>
+    <string name="perm_dream_title">系统原生「屏幕保护程序」设置</string>
+    <string name="perm_dream_desc">类原生 / 三星 / Pixel 可直接在系统显示设置中选用 VoltDock 原生屏保</string>
+
+    <string name="footer_version">VoltDock v0.2.0 · 开源安卓智能充电副屏 by Broccoli (Dragon113023)</string>
+</resources>
