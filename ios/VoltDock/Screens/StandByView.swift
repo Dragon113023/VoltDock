@@ -75,20 +75,6 @@ struct StandByView: View {
                             .buttonStyle(.plain)
 
                             Button {
-                                appState.settings.nightRedMode.toggle()
-                                applyStandByBrightness()
-                                scheduleHudHide()
-                            } label: {
-                                Image(systemName: appState.isNightRedActive ? "moon.fill" : "moon")
-                                    .font(.system(size: 14, weight: .bold))
-                                    .foregroundStyle(appState.isNightRedActive ? Color(red: 1.0, green: 0.35, blue: 0.25) : .white)
-                                    .frame(width: 38, height: 38)
-                                    .background(Circle().fill(Color.black.opacity(0.62)))
-                                    .overlay(Circle().strokeBorder(Color.white.opacity(0.18), lineWidth: 1))
-                            }
-                            .buttonStyle(.plain)
-
-                            Button {
                                 appState.dismissStandBy()
                             } label: {
                                 Image(systemName: "xmark")

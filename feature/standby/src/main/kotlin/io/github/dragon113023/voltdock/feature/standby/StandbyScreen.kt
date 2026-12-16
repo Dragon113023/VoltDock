@@ -441,14 +441,9 @@ fun StandbyScreen(
                 )
                 StandbyHudBar(
                     pagerState = pagerState,
-                    isNightRedForced = uiState.settings.forceNightRedMode,
                     onSelectPage = { index ->
                         hudInteractionTick++
                         scope.launch { pagerState.animateScrollToPage(index) }
-                    },
-                    onToggleNightRed = {
-                        hudInteractionTick++
-                        currentOnIntent(StandbyIntent.ToggleManualNightRed)
                     },
                     onOpenSettings = onOpenSettings,
                     onExit = onExitStandby,
@@ -651,9 +646,7 @@ private fun ChargingTelemetryPill(
 @Composable
 private fun StandbyHudBar(
     pagerState: PagerState,
-    isNightRedForced: Boolean,
     onSelectPage: (Int) -> Unit,
-    onToggleNightRed: () -> Unit,
     onOpenSettings: () -> Unit,
     onExit: () -> Unit,
 ) {
@@ -699,15 +692,6 @@ private fun StandbyHudBar(
                         .padding(horizontal = 11.dp, vertical = 7.dp),
                 )
             }
-        }
-
-        IconButton(onClick = onToggleNightRed, modifier = Modifier.size(34.dp)) {
-            Icon(
-                imageVector = Icons.Rounded.NightsStay,
-                contentDescription = stringResource(R.string.standby_cd_night_red),
-                tint = if (isNightRedForced) Color(0xFFFF453A) else Color(0xFFC5CBD8),
-                modifier = Modifier.size(19.dp),
-            )
         }
 
         IconButton(onClick = onOpenSettings, modifier = Modifier.size(34.dp)) {
