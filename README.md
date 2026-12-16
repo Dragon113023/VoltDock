@@ -49,7 +49,12 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Dragon113023/VoltDock" alt="MIT license"></a>
 </p>
 
-| 🚀 [Download](#download) | ⚡ [Why VoltDock](#why-voltdock) | 🖼️ [14 Clock Faces](#the-14-clock-faces) | ✨ [What It Does](#what-it-does) | 🛠️ [For Developers](#for-developers) |
+<p align="center">
+  <a href="https://github.com/Dragon113023/VoltDock/raw/main/docs/media/voltdock-demo.mp4"><img src="docs/images/demo-thumb.webp" alt="VoltDock real-device demo video, 1:29 — click to watch" width="920"></a><br>
+  <sub>🎬 <b>Real-device walkthrough (1:29):</b> click the poster to watch or download <a href="docs/media/voltdock-demo.mp4"><code>voltdock-demo.mp4</code></a>.</sub>
+</p>
+
+| 🚀 [Download](#download) | ⚡ [Why VoltDock](#why-voltdock) | 🖼️ [Screenshots](#screenshots) | ✨ [14 Clock Faces](#the-14-clock-faces) | 🛠️ [For Developers](#for-developers) |
 | --- | --- | --- | --- | --- |
 
 ---
@@ -107,6 +112,23 @@ VoltDock for iOS is a genuine **SwiftUI + Metal** app (iOS 17.0+, iPhone & iPad)
 | **Xcode + XcodeGen** (`cd ios && xcodegen generate`) | You have a Mac and want to run directly onto your iPhone from Xcode. |
 
 - **Auto-launch when plugging in**: Because iOS restricts third-party background launches, VoltDock ships a native `AppIntent` (**Launch VoltDock StandBy**). Open **Shortcuts → Automation → + → Charger (Is Connected) → Run Immediately → Launch VoltDock StandBy** once, and plugging in your iPhone launches VoltDock automatically (and unplugging exits automatically). See [ios/README.md](ios/README.md) for the full walkthrough.
+
+---
+
+## Screenshots
+
+Captured directly from a real phone running VoltDock (see the full [1:29 demo video](docs/media/voltdock-demo.mp4)):
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/images/shot-meridian.webp" alt="Meridian sunlit optical water-caustics StandBy clock face with brightness slider"><br><sub><b>Meridian (StandBy):</b> live water-ripple chromatic refraction caustics &amp; swipe brightness HUD.</sub></td>
+    <td width="50%" align="center"><img src="docs/images/shot-orbital.webp" alt="Dala Orbital ARC mode StandBy clock face with 3D glowing pyramids"><br><sub><b>Dala Orbital (StandBy):</b> 60 tumbling 3D wireframe pyramids with live wattage &amp; battery temp.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/images/shot-home.webp" alt="VoltDock Home screen with pure crystal Liquid Glass cards and ocean-wave battery" width="320"><br><sub><b>Liquid Glass Home:</b> phase-locked Orion Nebula refraction, gravity ocean-wave battery &amp; slide-to-launch.</sub></td>
+    <td width="50%" align="center"><img src="docs/images/shot-themes.webp" alt="VoltDock Themes deck with stacked live clock previews" width="320"><br><sub><b>Clock Themes Deck:</b> vertical stacked live previews across all 14 curated clock faces.</sub></td>
+  </tr>
+</table>
 
 ---
 

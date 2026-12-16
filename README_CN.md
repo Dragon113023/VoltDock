@@ -49,7 +49,12 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Dragon113023/VoltDock" alt="MIT 开源协议"></a>
 </p>
 
-| 🚀 [下载安装](#下载安装) | ⚡ [为什么选择 VoltDock](#为什么选择-voltdock) | 🖼️ [14 款表盘](#14-款精选表盘) | ✨ [核心特性](#核心特性) | 🛠️ [开发者构建](#开发者构建) |
+<p align="center">
+  <a href="https://github.com/Dragon113023/VoltDock/raw/main/docs/media/voltdock-demo.mp4"><img src="docs/images/demo-thumb.webp" alt="VoltDock 真机演示视频，时长 1 分 29 秒，点击观看" width="920"></a><br>
+  <sub>🎬 <b>真机实录演示（1:29）：</b>点击封面观看或下载完整高清演示视频 <a href="docs/media/voltdock-demo.mp4"><code>voltdock-demo.mp4</code></a>。</sub>
+</p>
+
+| 🚀 [下载安装](#下载安装) | ⚡ [为什么选择 VoltDock](#为什么选择-voltdock) | 🖼️ [实机截图](#实机截图) | ✨ [14 款表盘](#14-款精选表盘) | 🛠️ [开发者构建](#开发者构建) |
 | --- | --- | --- | --- | --- |
 
 ---
@@ -104,6 +109,23 @@ iOS 版为纯原生 **SwiftUI + Metal** 工程（支持 iOS 17.0+ iPhone & iPad�
 | **Xcode + XcodeGen**（`cd ios && xcodegen generate`） | 有 Mac 的开发者可直接生成工程并在 Xcode 真机运行。 |
 
 - **插电自动启动 StandBy**：工程已内置原生 `AppIntent`（`Launch VoltDock StandBy`）。在 iPhone 自带「快捷指令 → 自动化 → + → 充电器（已连接）→ 立即运行 → Launch VoltDock StandBy」配置一次，插上充电器即自动进入横屏副屏，拔电自动退出。完整图文见 [ios/README.md](ios/README.md)。
+
+---
+
+## 实机截图
+
+以下画面全部截取自真机运行实录（点击查看完整 [1 分 29 秒高清演示视频](docs/media/voltdock-demo.mp4)）：
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/images/shot-meridian.webp" alt="Meridian 水波色散副屏表盘实机画面"><br><sub><b>Meridian 横屏副屏：</b>实时水波折射色散焦散与副屏亮度手势调节。</sub></td>
+    <td width="50%" align="center"><img src="docs/images/shot-orbital.webp" alt="Dala Orbital 3D 线框棱锥轨道副屏表盘实机画面"><br><sub><b>Dala Orbital 横屏副屏：</b>60 枚旋转 3D 棱锥轨道与实时充电功率/电池温度遥测。</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/images/shot-home.webp" alt="VoltDock 纯晶液态玻璃主页与海浪电量卡" width="320"><br><sub><b>液态玻璃主页：</b>猎户座流光星云纯晶折射、重力海浪电量卡与滑动启动副屏。</sub></td>
+    <td width="50%" align="center"><img src="docs/images/shot-themes.webp" alt="VoltDock 表盘主题叠层预览" width="320"><br><sub><b>表盘主题抽屉：</b>14 款实时渲染表盘卡片纵滑切换与一键启用。</sub></td>
+  </tr>
+</table>
 
 ---
 
