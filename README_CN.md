@@ -42,9 +42,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dragon113023/VoltDock/raw/main/docs/media/voltdock-demo.mp4"><img src="docs/images/demo-thumb.webp" alt="VoltDock 真机演示视频，时长 1 分 02 秒，点击观看" width="920"></a><br>
-  <sub>🎬 <b>真机实录演示（1:02）：</b>点击封面观看或下载完整高清演示视频 <a href="docs/media/voltdock-demo.mp4"><code>voltdock-demo.mp4</code></a>。</sub>
+  <sub>🎬 <b>真机实录演示（1:02）</b> — 直接点击下方播放器即可在 GitHub 在线观看，无需下载：</sub>
 </p>
+
+https://github.com/user-attachments/assets/2dc6fdbf-af56-4590-9010-a7756407d080
 
 | 🚀 [下载安装](#下载安装) | ⚡ [为什么选择 VoltDock](#为什么选择-voltdock) | 🖼️ [实机截图](#实机截图) | ✨ [14 款表盘](#14-款精选表盘) | 🛠️ [开发者构建](#开发者构建) |
 | --- | --- | --- | --- | --- |
@@ -106,7 +107,7 @@ iOS 版为纯原生 **SwiftUI + Metal** 工程（支持 iOS 17.0+ iPhone & iPad�
 
 ## 实机截图
 
-以下画面全部截取自真机运行实录（点击查看完整 [1 分 02 秒高清演示视频](docs/media/voltdock-demo.mp4)）：
+以下画面全部截取自真机运行实录（上方播放器支持直接在 GitHub 在线观看完整 1:02 高清演示）：
 
 <table>
   <tr>

@@ -42,9 +42,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dragon113023/VoltDock/raw/main/docs/media/voltdock-demo.mp4"><img src="docs/images/demo-thumb.webp" alt="VoltDock real-device demo video, 1:02 — click to watch" width="920"></a><br>
-  <sub>🎬 <b>Real-device walkthrough (1:02):</b> click the poster to watch or download <a href="docs/media/voltdock-demo.mp4"><code>voltdock-demo.mp4</code></a>.</sub>
+  <sub>🎬 <b>Real-device walkthrough (1:02)</b> — click play to watch directly on GitHub:</sub>
 </p>
+
+https://github.com/user-attachments/assets/2dc6fdbf-af56-4590-9010-a7756407d080
 
 | 🚀 [Download](#download) | ⚡ [Why VoltDock](#why-voltdock) | 🖼️ [Screenshots](#screenshots) | ✨ [14 Clock Faces](#the-14-clock-faces) | 🛠️ [For Developers](#for-developers) |
 | --- | --- | --- | --- | --- |
@@ -109,7 +110,7 @@ VoltDock for iOS is a genuine **SwiftUI + Metal** app (iOS 17.0+, iPhone & iPad)
 
 ## Screenshots
 
-Captured directly from a real phone running VoltDock (see the full [1:02 HD demo video](docs/media/voltdock-demo.mp4)):
+Captured directly from a real phone running VoltDock (see the inline 1:02 HD demo player at the top of this page):
 
 <table>
   <tr>
