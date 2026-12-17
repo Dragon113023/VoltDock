@@ -17,14 +17,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dragon113023/VoltDock/releases"><img src="docs/images/hero-showcase.svg" alt="VoltDock 光学表盘与猎户座星云液态玻璃主界面" width="920"></a>
-</p>
-
-<p align="center">
-  <img src="docs/images/platforms.svg" alt="原生支持 Android 8–16 (AGSL) 与 iOS 17+ (SwiftUI Metal)，OLED 防烧屏，零广告 MIT 开源" width="820">
-</p>
-
-<p align="center">
   <a href="https://github.com/Dragon113023/VoltDock/stargazers"><img src="https://img.shields.io/github/stars/Dragon113023/VoltDock?style=social&label=Star%20VoltDock" alt="在 GitHub 上 Star VoltDock" height="28"></a><br>
   <sub>⭐ <b>喜欢这个项目？点一颗 Star 吧。</b> VoltDock 没有广告也没有推广预算，你的 Star 就是更多人发现它的方式。</sub>
 </p>

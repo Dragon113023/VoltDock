@@ -17,14 +17,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dragon113023/VoltDock/releases"><img src="docs/images/hero-showcase.svg" alt="VoltDock optical clock faces (Solstice, Corona, Pendulum) alongside the live Orion Nebula Liquid Glass companion app" width="920"></a>
-</p>
-
-<p align="center">
-  <img src="docs/images/platforms.svg" alt="Runs natively on Android 8–16 with AGSL shaders and iOS 17+ with SwiftUI Metal, OLED burn-in safe, zero ads and MIT open source" width="820">
-</p>
-
-<p align="center">
   <a href="https://github.com/Dragon113023/VoltDock/stargazers"><img src="https://img.shields.io/github/stars/Dragon113023/VoltDock?style=social&label=Star%20VoltDock" alt="Star VoltDock on GitHub" height="28"></a><br>
   <sub>⭐ <b>Like it? Give it a star.</b> VoltDock has no ads and no marketing budget: stars are how people find it.</sub>
 </p>
